@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Modul Komik Marvel: HAM &amp; Perspektif terhadap LGBT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Comic+Neue:wght@700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            comic: ['Bangers', 'Anton', 'cursive'],
+            display: ['Anton', 'Bangers', 'sans-serif'],
+            caption: ['Comic Neue', 'Plus Jakarta Sans', 'sans-serif'],
+            mono: ['Space Mono', 'monospace'],
+          },
+          colors: {
+            marvel: {
+              red: '#ED1D24',
+              darkred: '#B71117',
+              blue: '#0057B8',
+              darkblue: '#003B7E',
+              yellow: '#FDE000',
+              gold: '#F59E0B',
+              paper: '#F9F7F0',
+              ink: '#111111',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --marvel-red: #ED1D24;
+      --marvel-blue: #0057B8;
+      --marvel-yellow: #FDE000;
+      --marvel-paper: #F9F7F0;
+      --marvel-ink: #111111;
+    }
+
+    body {
+      background-color: var(--marvel-paper);
+      color: var(--marvel-ink);
+      /* Classic Marvel Comic Ben-Day Halftone Dots Pattern */
+      background-image:
+        radial-gradient(rgba(237, 29, 36, 0.08) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(0, 87, 184, 0.08) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      background-position: 0 0, 11px 11px;
+      overflow-x: hidden;
+    }
+
+    /* Classic Comic Ink Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F9F7F0;
+      border-left: 3px solid #111111;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #ED1D24;
+      border: 2px solid #111111;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0057B8;
+    }
+
+    /* Marvel Comic Book Panel Borders & Hard Ink Offset Shadows */
+    .comic-panel {
+      border: 3px solid #111111;
+      box-shadow: 5px 5px 0px #111111;
+      border-radius: 6px;
+    }
+    .comic-panel-sm {
+      border: 3px solid #111111;
+      box-shadow: 3px 3px 0px #111111;
+      border-radius: 4px;
+    }
+    .comic-panel-lg {
+      border: 4px solid #111111;
+      box-shadow: 8px 8px 0px #111111;
+      border-radius: 6px;
+    }
+
+    /* Heroic Action Button */
+    .comic-btn {
+      border: 3px solid #111111;
+      box-shadow: 4px 4px 0px #111111;
+      border-radius: 4px;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+    .comic-btn:hover:not(:disabled) {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #111111;
+    }
+    .comic-btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px #111111;
+    }
+
+    /* Classic Marvel Masthead Title Stroke */
+    .marvel-title-stroke {
+      text-shadow: 3px 3px 0px #111111, -1.5px -1.5px 0px #111111, 1.5px -1.5px 0px #111111, -1.5px 1.5px 0px #111111;
+      letter-spacing: 0.04em;
+    }
+
+    /* Halftone Overlay Box for Splash Headers */
+    .halftone-overlay {
+      background-image: radial-gradient(rgba(17, 17, 17, 0.18) 1.5px, transparent 1.5px);
+      background-size: 8px 8px;
+    }
+
+    /* Yellow Comic Narration Caption Box */
+    .narration-box {
+      background-color: #FDE000;
+      border: 3px solid #111111;
+      box-shadow: 4px 4px 0px #111111;
+      color: #111111;
+    }
+
+    /* Comic Speech Bubble */
+    .comic-speech {
+      position: relative;
+      background-color: #FFFFFF;
+      border: 3px solid #111111;
+      box-shadow: 4px 4px 0px #111111;
+      border-radius: 14px;
+    }
+    .comic-speech::after {
+      content: '';
+      position: absolute;
+      bottom: -16px;
+      left: 28px;
+      border-width: 16px 16px 0 0;
+      border-style: solid;
+      border-color: #111111 transparent transparent transparent;
+    }
+    .comic-speech::before {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 31px;
+      z-index: 1;
+      border-width: 12px 12px 0 0;
+      border-style: solid;
+      border-color: #FFFFFF transparent transparent transparent;
+    }
+
+    /* Diagonal Action Slash Divider */
+    .comic-slash-bar {
+      height: 10px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #111111,
+        #111111 8px,
+        #FDE000 8px,
+        #FDE000 16px,
+        #ED1D24 16px,
+        #ED1D24 24px
+      );
+      border-top: 2px solid #111111;
+      border-bottom: 2px solid #111111;
+    }
+
+    /* Page Flip Animation */
+    @keyframes pageTurn {
+      0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-page-turn {
+      animation: pageTurn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 3D Comic Trading Flip Cards */
+    .flip-card {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Print Styling for Marvel Certificate */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printableCertificate, #printableCertificate * {
+        visibility: visible;
+      }
+      #printableCertificate {
+        position: fixed;
+        inset: 16px;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-marvel-yellow selection:text-marvel-ink relative">
+
+  <!-- Comic Action Toast Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none"></div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarBackdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-30 hidden lg:hidden transition-opacity"></div>
+
+  <div class="min-h-screen flex flex-col lg:flex-row relative z-10">
+    <!-- CLASSIC MARVEL COMIC ISSUE SIDEBAR -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-76 bg-[#F3EFE2] border-r-4 border-marvel-ink text-marvel-ink flex flex-col shrink-0 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out">
+      <!-- Classic Marvel Red Corner Box -->
+      <div class="p-4 bg-marvel-red border-b-4 border-marvel-ink flex items-center justify-between text-white">
+        <div class="flex items-center gap-3">
+          <!-- Iconic Corner Issue Box -->
+          <div class="w-12 h-14 bg-white text-marvel-ink border-3 border-marvel-ink shadow-[3px_3px_0px_#111111] flex flex-col items-center justify-center shrink-0 leading-none">
+            <span class="font-mono text-[9px] font-bold uppercase tracking-tighter bg-marvel-yellow w-full text-center py-0.5 border-b-2 border-marvel-ink">ISSUE</span>
+            <span class="font-comic text-xl text-marvel-red mt-0.5">#01</span>
+            <span class="font-mono text-[8px] font-bold">2026</span>
+          </div>
+          <div>
+            <span class="inline-block px-2 py-0.5 bg-marvel-ink text-marvel-yellow font-mono text-[10px] font-bold uppercase tracking-wider">
+              MARVEL-STYLE EDU
+            </span>
+            <h1 class="font-comic text-xl leading-none text-white marvel-title-stroke mt-1">
+              KOMIK HAM &amp; HUKUM
+            </h1>
+          </div>
+        </div>
+        <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-2 comic-btn bg-marvel-yellow text-marvel-ink" aria-label="Tutup Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Reader Power Meter & Issue Badges -->
+      <div class="px-4 py-3.5 bg-white border-b-4 border-marvel-ink space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[10px] font-bold px-2 py-0.5 bg-marvel-blue text-white border-2 border-marvel-ink">
+            PKN &amp; HUKUM • DEC 2026
+          </span>
+          <span class="font-mono text-[10px] font-bold px-2 py-0.5 bg-marvel-yellow border-2 border-marvel-ink">
+            Rp 0 / EDU
+          </span>
+        </div>
+
+        <!-- Reading Progress Bar -->
+        <div>
+          <div class="flex items-center justify-between text-xs font-extrabold mb-1">
+            <span class="font-comic text-base tracking-wide text-marvel-ink">⚡ PROGRES PEMBACA</span>
+            <span id="sidebarProgressPct" class="font-mono font-bold px-2 py-0.5 bg-marvel-red text-white border-2 border-marvel-ink">0%</span>
+          </div>
+          <div class="w-full h-4 bg-marvel-paper border-3 border-marvel-ink p-0.5 overflow-hidden shadow-[2px_2px_0px_#111111]">
+            <div id="sidebarProgressBar" class="h-full bg-gradient-to-r from-marvel-red via-marvel-yellow to-marvel-blue transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- 5 Collected Issue Emblems -->
+        <div class="flex items-center justify-between pt-0.5">
+          <span id="sidebarProgressText" class="font-mono text-[11px] font-bold text-slate-800">0/5 CHAPTER SELESAI</span>
+          <div id="sidebarStars" class="flex items-center gap-1 text-sm">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Comic Issue Chapter Tabs -->
+      <nav id="sidebarNav" class="flex-1 overflow-y-auto p-3 space-y-2">
+        <!-- Populated dynamically via JS -->
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="p-3 bg-marvel-ink text-white border-t-4 border-marvel-ink font-mono text-[11px] font-bold flex items-center justify-between">
+        <span class="text-marvel-yellow">★ STAN-STYLE EDU PRESS</span>
+        <button onclick="resetAllProgress()" class="px-2.5 py-1 bg-marvel-red text-white border-2 border-white hover:bg-marvel-yellow hover:text-marvel-ink transition cursor-pointer">
+          RESET
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN COMIC BOOK STAGE -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- MARVEL COMIC HEADER BANNER -->
+      <header class="sticky top-0 z-20 bg-marvel-red border-b-4 border-marvel-ink px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3 shadow-[0_4px_0px_#111111]">
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2.5 comic-btn bg-marvel-yellow text-marvel-ink shrink-0" aria-label="Buka Menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span id="topbarBreadcrumb" class="inline-block px-2.5 py-0.5 bg-marvel-yellow text-marvel-ink border-2 border-marvel-ink font-mono text-[11px] font-bold -rotate-1">
+                COVER / PETA KONSEP
+              </span>
+              <span class="hidden md:inline-block px-2 py-0.5 bg-marvel-ink text-white font-mono text-[10px] font-bold">
+                MARVEL-STYLE EDUCATIONAL COMIC EDITION • ISSUE #01 • DEC 2026
+              </span>
+            </div>
+            <h2 id="topbarTitle" class="font-comic text-white text-base sm:text-xl md:text-2xl truncate marvel-title-stroke mt-0.5">
+              Hak Asasi Manusia (HAM): Konsep Dasar, Regulasi, dan Perspektif terhadap LGBT
+            </h2>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <button onclick="navigateTo('evaluasi', 'glosarium')" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 comic-btn bg-white text-marvel-ink font-comic text-sm sm:text-base tracking-wide cursor-pointer">
+            <span>📖</span> GLOSARIUM
+          </button>
+          <button onclick="navigateTo('evaluasi', 'kuis')" class="inline-flex items-center gap-1.5 px-3.5 py-2 comic-btn bg-marvel-yellow text-marvel-ink font-comic text-sm sm:text-base tracking-wide cursor-pointer">
+            <span>💥</span> KUIS 10 SOAL
+          </button>
+        </div>
+      </header>
+
+      <!-- MAIN COMIC PAGE CONTENT AREA -->
+      <main id="mainContainer" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <!-- Rendered dynamically by JS -->
+      </main>
+
+      <!-- COMIC PAGE TURNER FOOTER BAR -->
+      <footer class="bg-[#F3EFE2] border-t-4 border-marvel-ink px-4 sm:px-6 lg:px-8 py-4 mt-auto">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+          <button id="btnPrevModule" onclick="goPrevModule()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 comic-btn bg-white text-marvel-ink font-comic text-base tracking-wide disabled:opacity-40 disabled:pointer-events-none cursor-pointer">
+            <span>◀ HALAMAN SEBELUMNYA</span>
+          </button>
+
+          <div id="bottomCompleteContainer" class="w-full sm:w-auto flex justify-center">
+            <!-- Dynamic Chapter Complete Stamp Button -->
+          </div>
+
+          <button id="btnNextModule" onclick="goNextModule()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 comic-btn bg-marvel-blue text-white font-comic text-base tracking-wide disabled:opacity-40 disabled:pointer-events-none cursor-pointer">
+            <span>HALAMAN BERIKUTNYA ▶</span>
+          </button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DATABASE MATERI LENGKAP (100% SESUAI DOKUMEN E-MODUL 7 HALAMAN)
+    // =========================================================================
+    const MODULES = [
+      { id: 'beranda', code: 'COVER', shortTitle: 'COVER / PETA KONSEP', title: 'COVER: Peta Konsep & Daftar Materi E-Modul HAM', icon: '🦸', badgeBg: 'bg-marvel-yellow text-marvel-ink' },
+      { id: 'kb1', code: 'CHAPTER I', shortTitle: 'CHAPTER I: DASAR HAM', title: 'CHAPTER I: Kegiatan Belajar 1 — Pengertian, Dasar Hukum, dan Ciri-Ciri HAM', icon: '🛡️', badgeBg: 'bg-marvel-blue text-white' },
+      { id: 'kb2', code: 'CHAPTER II', shortTitle: 'CHAPTER II: SOGIESC', title: 'CHAPTER II: Kegiatan Belajar 2 — Pengertian dan Kerangka LGBT dalam Perspektif Global', icon: '🌐', badgeBg: 'bg-marvel-red text-white' },
+      { id: 'kb3', code: 'CHAPTER III', shortTitle: 'CHAPTER III: KOMPARASI HAM', title: 'CHAPTER III: Kegiatan Belajar 3 — Pandangan HAM terhadap LGBT (Nasional & Internasional)', icon: '⚖️', badgeBg: 'bg-marvel-yellow text-marvel-ink' },
+      { id: 'kasus', code: 'CASE FILE', shortTitle: 'CASE FILE: WMJ 2026', title: "CASE FILE #WMJ-2026: Studi Kasus & Analisis Hukum — Insiden Atribut LGBTQ+ dalam Women's March Jakarta 2026", icon: '📁', badgeBg: 'bg-marvel-red text-white' },
+      { id: 'evaluasi', code: 'BONUS', shortTitle: 'BONUS: KUIS & GLOSARIUM', title: 'BONUS ISSUE: Kuis Evaluasi Komprehensif (10 Soal) & Glosarium Hukum', icon: '🏆', badgeBg: 'bg-marvel-blue text-white' }
+    ];
+
+    const TRACKABLE_IDS = ['kb1', 'kb2', 'kb3', 'kasus', 'evaluasi'];
+
+    const DASAR_HUKUM_NASIONAL_KB1 = [
+      { no: '1', nama: 'Pancasila', uraian: 'Khususnya sila kedua, yaitu Kemanusiaan yang Adil dan Beradab.', badgeColor: 'bg-marvel-red text-white' },
+      { no: '2', nama: 'UUD 1945 Pasal 27', uraian: 'Mengatur persamaan kedudukan warga negara di hadapan hukum dan pemerintahan.', badgeColor: 'bg-marvel-blue text-white' },
+      { no: '3', nama: 'UUD 1945 Pasal 28A–28J', uraian: 'Mengatur berbagai hak asasi manusia, mulai dari hak hidup, kebebasan berpendapat, hak memperoleh perlindungan hukum, hingga kewajiban menghormati hak orang lain.', badgeColor: 'bg-marvel-yellow text-marvel-ink' },
+      { no: '4', nama: 'UU Nomor 39 Tahun 1999 tentang Hak Asasi Manusia', uraian: 'Menjadi landasan utama pengaturan dan perlindungan HAM di Indonesia.', badgeColor: 'bg-marvel-red text-white' },
+      { no: '5', nama: 'UU Nomor 26 Tahun 2000 tentang Pengadilan Hak Asasi Manusia', uraian: 'Mengatur pengadilan untuk pelanggaran HAM berat.', badgeColor: 'bg-marvel-blue text-white' },
+      { no: '6', nama: 'Ketetapan MPR Nomor XVII/MPR/1998 tentang Hak Asasi Manusia', uraian: 'Menjadi salah satu landasan historis perkembangan perlindungan HAM di Indonesia.', badgeColor: 'bg-marvel-yellow text-marvel-ink' }
+    ];
+
+    const CIRI_HAM_NASIONAL = [
+      { no: '01', title: 'Bersifat Universal', desc: 'Artinya berlaku bagi semua manusia tanpa membedakan latar belakang.', headerBg: 'bg-marvel-blue text-white' },
+      { no: '02', title: 'Melekat Sejak Lahir', desc: 'Artinya setiap manusia memiliki HAM sejak dilahirkan.', headerBg: 'bg-marvel-red text-white' },
+      { no: '03', title: 'Tidak Dapat Dicabut Secara Sewenang-wenang', desc: 'Artinya hak dasar manusia tidak boleh dihilangkan tanpa alasan yang sah menurut hukum.', headerBg: 'bg-marvel-yellow text-marvel-ink' },
+      { no: '04', title: 'Bersifat Hakiki', desc: 'Artinya HAM merupakan bagian mendasar dari kehidupan dan martabat manusia.', headerBg: 'bg-marvel-blue text-white' },
+      { no: '05', title: 'Tidak Dapat Dibagi', desc: 'Artinya seluruh hak asasi saling berkaitan dan sama pentingnya.', headerBg: 'bg-marvel-red text-white' },
+      { no: '06', title: 'Saling Berhubungan', desc: 'Artinya pemenuhan satu hak sering kali berkaitan dengan pemenuhan hak lainnya.', headerBg: 'bg-marvel-yellow text-marvel-ink' }
+    ];
+
+    const CIRI_HAM_INTERNASIONAL = [
+      { no: '01', title: 'Universal', desc: 'Artinya HAM berlaku bagi seluruh manusia di dunia tanpa membedakan ras, suku, agama, jenis kelamin, maupun kewarganegaraan.', headerBg: 'bg-marvel-red text-white' },
+      { no: '02', title: 'Tidak Dapat Dicabut', desc: 'Artinya HAM melekat pada manusia sejak lahir dan tidak boleh dihilangkan secara sewenang-wenang oleh siapa pun.', headerBg: 'bg-marvel-blue text-white' },
+      { no: '03', title: 'Tidak Dapat Dibagi', desc: 'Artinya semua hak manusia memiliki kedudukan yang sama pentingnya, baik hak sipil, politik, ekonomi, sosial, maupun budaya.', headerBg: 'bg-marvel-yellow text-marvel-ink' },
+      { no: '04', title: 'Saling Berkaitan', desc: 'Artinya setiap hak asasi manusia berhubungan dan saling mendukung satu sama lain. Contohnya, hak pendidikan dapat membantu seseorang memperoleh pekerjaan yang layak.', headerBg: 'bg-marvel-red text-white' },
+      { no: '05', title: 'Persamaan dan Non-Diskriminasi', desc: 'Artinya setiap manusia memiliki kedudukan dan hak yang sama serta tidak boleh mendapatkan perlakuan berbeda secara tidak adil.', headerBg: 'bg-marvel-blue text-white' },
+      { no: '06', title: 'Dilindungi Hukum Internasional', desc: 'Artinya HAM diakui dan dilindungi melalui berbagai deklarasi dan perjanjian internasional yang menjadi pedoman bagi negara-negara di dunia.', headerBg: 'bg-marvel-yellow text-marvel-ink' }
+    ];
+
+    const INSTRUMEN_INTERNASIONAL = [
+      { no: 1, instrumen: 'Piagam PBB Tahun 1945', tahun: '1945', kategori: 'Piagam & Deklarasi', keterangan: 'Merupakan dasar pembentukan Perserikatan Bangsa-Bangsa yang menegaskan pentingnya penghormatan terhadap HAM, persamaan hak, dan kebebasan manusia.' },
+      { no: 2, instrumen: 'Universal Declaration of Human Rights (UDHR) Tahun 1948', tahun: '1948', kategori: 'Piagam & Deklarasi', keterangan: 'Merupakan Deklarasi Universal Hak Asasi Manusia yang terdiri dari 30 pasal. Isinya mengatur hak dasar manusia, seperti hak hidup, kebebasan, pendidikan, dan persamaan di hadapan hukum.' },
+      { no: 3, instrumen: 'International Covenant on Civil and Political Rights (ICCPR) Tahun 1966', tahun: '1966', kategori: 'Kovenan Umum', keterangan: 'Merupakan perjanjian internasional yang mengatur hak sipil dan politik, seperti hak hidup, kebebasan berpendapat, kebebasan beragama, dan hak memperoleh keadilan.' },
+      { no: 4, instrumen: 'International Covenant on Economic, Social and Cultural Rights (ICESCR) Tahun 1966', tahun: '1966', kategori: 'Kovenan Umum', keterangan: 'Mengatur hak ekonomi, sosial, dan budaya, seperti hak memperoleh pendidikan, pekerjaan, kesehatan, serta kehidupan yang layak.' },
+      { no: 5, instrumen: 'Convention on the Elimination of All Forms of Discrimination Against Women (CEDAW) Tahun 1979', tahun: '1979', kategori: 'Konvensi Spesifik', keterangan: 'Merupakan konvensi yang bertujuan menghapus segala bentuk diskriminasi terhadap perempuan dan menjamin kesetaraan hak antara perempuan dan laki-laki.' },
+      { no: 6, instrumen: 'Convention Against Torture (CAT) Tahun 1984', tahun: '1984', kategori: 'Konvensi Spesifik', keterangan: 'Merupakan konvensi yang melarang tindakan penyiksaan serta perlakuan atau hukuman yang kejam, tidak manusiawi, dan merendahkan martabat manusia.' },
+      { no: 7, instrumen: 'Convention on the Rights of the Child (CRC) Tahun 1989', tahun: '1989', kategori: 'Konvensi Spesifik', keterangan: 'Merupakan konvensi yang mengatur perlindungan hak anak, termasuk hak memperoleh pendidikan, kesehatan, perlindungan, dan kehidupan yang layak.' },
+      { no: 8, instrumen: 'Convention on the Rights of Persons with Disabilities (CRPD) Tahun 2006', tahun: '2006', kategori: 'Konvensi Spesifik', keterangan: 'Merupakan konvensi yang menjamin persamaan hak, kesempatan, dan perlindungan bagi penyandang disabilitas.' }
+    ];
+
+    const SOGIESC_PILLARS = [
+      {
+        code: 'SO',
+        term: 'Sexual Orientation',
+        indo: 'Orientasi Seksual',
+        shortDesc: 'Arah ketertarikan emosional, romantis, dan/atau seksual.',
+        detailDesc: 'Merujuk pada arah ketertarikan emosional, romantis, dan/atau seksual seseorang terhadap orang lain. Dalam kerangka SOGIESC PBB (OHCHR & UNHCR), orientasi seksual dipahami sebagai aspek yang terpisah dari identitas gender maupun ekspresi gender.',
+        bg: 'bg-marvel-blue text-white'
+      },
+      {
+        code: 'GI',
+        term: 'Gender Identity',
+        indo: 'Identitas Gender',
+        shortDesc: 'Pemaknaan diri internal seseorang mengenai gendernya.',
+        detailDesc: 'Merupakan pemaknaan dan penghayatan diri internal seseorang mengenai gendernya sendiri, yang dapat selaras maupun berbeda dengan jenis kelamin yang ditetapkan saat lahir.',
+        bg: 'bg-marvel-red text-white'
+      },
+      {
+        code: 'GE',
+        term: 'Gender Expression',
+        indo: 'Ekspresi Gender',
+        shortDesc: 'Penampilan atau perilaku luar seseorang dalam menampilkan gender.',
+        detailDesc: 'Berkaitan dengan penampilan atau perilaku luar seseorang dalam mengekspresikan gendernya kepada lingkungan sosial, seperti cara berpakaian, penampilan, atau perilaku luar.',
+        bg: 'bg-marvel-yellow text-marvel-ink'
+      },
+      {
+        code: 'SC',
+        term: 'Sex Characteristics',
+        indo: 'Karakteristik Seks',
+        shortDesc: 'Kondisi biologis bawaan (kromosom, hormon, atau anatomi).',
+        detailDesc: 'Merujuk pada kondisi biologis bawaan seseorang yang meliputi variasi kromosom, hormon, atau anatomi sejak lahir.',
+        bg: 'bg-marvel-ink text-marvel-yellow'
+      }
+    ];
+
+    const LGBT_TERMS = [
+      { badge: 'L', term: 'Lesbian', desc: 'Perempuan yang tertarik secara emosional, romantis, dan/atau seksual kepada perempuan lain.', color: 'bg-marvel-red text-white' },
+      { badge: 'G', term: 'Gay', desc: 'Seseorang (paling umum laki-laki) yang tertarik secara emosional, romantis, dan/atau seksual kepada sesama gender.', color: 'bg-marvel-blue text-white' },
+      { badge: 'B', term: 'Bisexual', desc: 'Seseorang yang tertarik kepada lebih dari satu gender.', color: 'bg-marvel-yellow text-marvel-ink' },
+      { badge: 'T', term: 'Transgender', desc: 'Seseorang dengan identitas gender yang berbeda dari jenis kelamin saat lahir.', color: 'bg-marvel-red text-white' },
+      { badge: 'I', term: 'Intersex', desc: 'Individu yang lahir dengan variasi karakteristik seks alami (kromosom, hormon, atau anatomi) di luar definisi biner tipikal.', color: 'bg-marvel-blue text-white' },
+      { badge: 'Q', term: 'Queer / Questioning', desc: 'Queer sebagai istilah payung identitas non-normatif, dan Questioning bagi yang masih mengeksplorasi orientasi atau identitas gendernya.', color: 'bg-marvel-yellow text-marvel-ink' },
+      { badge: 'A', term: 'Asexual', desc: 'Individu yang mengalami sedikit atau tanpa ketertarikan seksual.', color: 'bg-marvel-ink text-white' },
+      { badge: '+', term: 'Plus (+)', desc: 'Mencakup identitas lain seperti pansexual, non-binary, genderfluid, atau agender.', color: 'bg-marvel-red text-white' }
+    ];
+
+    const DASAR_HUKUM_LGBT_INDO = [
+      { no: 1, hukum: 'UUD 1945 Pasal 28I ayat (2)', fokus: 'Larangan diskriminasi' },
+      { no: 2, hukum: 'UUD 1945 Pasal 28J', fokus: 'Batasan HAM' },
+      { no: 3, hukum: 'UU No. 39 Tahun 1999 Pasal 3', fokus: 'Persamaan dan perlindungan HAM' },
+      { no: 4, hukum: 'UU No. 12 Tahun 2005 Pasal 17 dan 26 ICCPR', fokus: 'Privasi dan persamaan hukum' },
+      { no: 5, hukum: 'UU No. 1 Tahun 1974 Pasal 1', fokus: 'Ketentuan perkawinan' }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: 'Dalam skala nasional, Pancasila khususnya sila kedua ("Kemanusiaan yang Adil dan Beradab") bersama UUD 1945 Pasal 28A–28J dan UU No. 39 Tahun 1999 menjadi landasan perlindungan HAM. Apa makna utama ciri HAM "tidak dapat dicabut secara sewenang-wenang"?',
+        options: [
+          'HAM hanya berlaku selama seseorang berstatus warga negara tetap',
+          'Hak dasar manusia tidak boleh dihilangkan tanpa alasan yang sah menurut hukum',
+          'HAM dapat dibatalkan kapan saja oleh kebijakan pemerintah daerah',
+          'Setiap hak asasi berdiri sendiri tanpa berkaitan dengan hak lain'
+        ],
+        answer: 1,
+        explanation: 'Ciri HAM "tidak dapat dicabut secara sewenang-wenang" berarti hak dasar manusia melekat sejak lahir dan tidak boleh dihilangkan tanpa alasan yang sah menurut hukum.'
+      },
+      {
+        q: 'Instrumen hukum HAM internasional tahun 1948 yang terdiri atas 30 pasal dan mengatur hak dasar manusia seperti hak hidup, kebebasan, pendidikan, serta persamaan di hadapan hukum adalah...',
+        options: [
+          'International Covenant on Civil and Political Rights (ICCPR)',
+          'Convention Against Torture (CAT)',
+          'Universal Declaration of Human Rights (UDHR)',
+          'Convention on the Elimination of All Forms of Discrimination Against Women (CEDAW)'
+        ],
+        answer: 2,
+        explanation: 'Universal Declaration of Human Rights (UDHR) Tahun 1948 adalah Deklarasi Universal HAM yang terdiri dari 30 pasal yang mengatur hak-hak dasar manusia.'
+      },
+      {
+        q: 'Lembaga global seperti PBB (OHCHR dan UNHCR) kerap membahas keragaman orientasi seksual, identitas gender, ekspresi gender, dan karakteristik seks menggunakan kerangka...',
+        options: [
+          'SOGIESC (Sexual Orientation, Gender Identity, Gender Expression, and Sex Characteristics)',
+          'ICESCR (International Covenant on Economic, Social and Cultural Rights)',
+          'CRPD (Convention on the Rights of Persons with Disabilities)',
+          'UDHR (Universal Declaration of Human Rights)'
+        ],
+        answer: 0,
+        explanation: 'Kerangka SOGIESC membedakan empat aspek: Sexual Orientation (arah ketertarikan), Gender Identity (pemaknaan diri internal), Gender Expression (penampilan/perilaku luar), dan Sex Characteristics (kondisi biologis bawaan).'
+      },
+      {
+        q: 'Dalam konteks terminologi global LGBT+, individu yang lahir dengan variasi karakteristik seks alami (kromosom, hormon, atau anatomi) di luar definisi biner tipikal disebut...',
+        options: [
+          'Transgender',
+          'Asexual',
+          'Intersex',
+          'Questioning'
+        ],
+        answer: 2,
+        explanation: 'Intersex adalah individu yang lahir dengan variasi karakteristik seks alami (kromosom, hormon, atau anatomi) di luar definisi biner tipikal.'
+      },
+      {
+        q: 'Bagaimana kedudukan regulasi HAM nasional (seperti UUD 1945 Pasal 28I ayat 2 dan UU No. 39 Tahun 1999) terhadap kelompok LGBT di Indonesia?',
+        options: [
+          'Merupakan undang-undang khusus yang melegalkan perkawinan sesama jenis',
+          'Menjamin perlindungan setiap individu dari diskriminasi dan kekerasan, namun tidak otomatis mengakui perkawinan sesama jenis yang diatur terpisah dalam UU No. 1 Tahun 1974',
+          'Mencabut hak-hak sipil dan pelayanan kesehatan bagi individu LGBT',
+          'Menghapus ketentuan batasan HAM dalam Pasal 28J UUD 1945'
+        ],
+        answer: 1,
+        explanation: 'Peraturan HAM di Indonesia bukan UU khusus LGBT, melainkan menjamin perlindungan setiap manusia dari kekerasan dan diskriminasi, sementara ketentuan perkawinan diatur tersendiri dalam UU No. 1 Tahun 1974 Pasal 1.'
+      },
+      {
+        q: 'Pasal dalam UUD 1945 yang mengatur kewajiban menghormati hak orang lain serta pembatasan pelaksanaan hak dan kebebasan berdasarkan undang-undang demi moral, nilai agama, dan ketertiban umum adalah...',
+        options: [
+          'Pasal 28A',
+          'Pasal 28G ayat (1)',
+          'Pasal 28I ayat (1)',
+          'Pasal 28J ayat (1) dan (2)'
+        ],
+        answer: 3,
+        explanation: 'UUD 1945 Pasal 28J ayat (1) dan (2) mengatur kewajiban menghormati hak orang lain serta pembatasan pelaksanaan hak dan kebebasan berdasarkan undang-undang.'
+      },
+      {
+        q: 'Dalam kajian hukum HAM internasional, putusan Komite HAM PBB yang menentang kriminalisasi hubungan sesama jenis berdasarkan hak atas privasi dan kesetaraan dalam ICCPR adalah...',
+        options: [
+          'Toonen v. Australia',
+          'Prinsip-Prinsip Yogyakarta',
+          'Piagam PBB 1945',
+          'Deklarasi Wina 1993'
+        ],
+        answer: 0,
+        explanation: 'Putusan Komite HAM PBB dalam kasus Toonen v. Australia menentang kriminalisasi sesama jenis berdasarkan jaminan hak privasi dan persamaan di hadapan hukum dalam ICCPR.'
+      },
+      {
+        q: 'Apa yang dimaksud dengan "Prinsip-Prinsip Yogyakarta" dalam perspektif HAM internasional?',
+        options: [
+          'Undang-undang pidana yang mengikat secara paksa seluruh negara anggota ASEAN',
+          'Pedoman global (soft law) bagi negara untuk menerapkan standar HAM terkait orientasi seksual dan identitas gender',
+          'Peraturan Daerah Provinsi DIY tentang ketertiban umum',
+          'Perjanjian internasional PBB mengenai hak penyandang disabilitas'
+        ],
+        answer: 1,
+        explanation: 'Prinsip-Prinsip Yogyakarta merupakan pedoman global bagi negara untuk menerapkan standar HAM terkait orientasi seksual dan identitas gender yang bersifat soft law.'
+      },
+      {
+        q: 'Pada analisis hukum Studi Kasus Insiden Atribut LGBTQ+ dalam Women\'s March Jakarta 2026 (7 November 2026 di Monas), bagaimana status hukum tindakan perampasan bendera dan penganiayaan fisik oleh tiga orang tak dikenal terhadap peserta aksi?',
+        options: [
+          'Dibenarkan secara hukum karena peserta aksi memicu kontroversi',
+          'Merupakan tindak pidana pengeroyokan/penganiayaan (eigenrichting / main hakim sendiri) yang wajib diproses hukum',
+          'Hanya dapat diselesaikan melalui teguran administratif tanpa proses pidana',
+          'Menjadi kewenangan penuh DPRD untuk menjatuhkan vonis pidana'
+        ],
+        answer: 1,
+        explanation: 'Perampasan atribut dan penganiayaan fisik oleh pihak luar merupakan tindak pidana pengeroyokan/penganiayaan (eigenrichting / main hakim sendiri) yang wajib diproses hukum, terlepas dari kontroversi ekspresi peserta aksi di ruang publik.'
+      },
+      {
+        q: 'Terkait wacana pembentukan Perda larangan propaganda LGBTQ+ oleh DPRD DKI Jakarta pasca-insiden WMJ 2026, batasan konstitusional apa yang harus dipatuhi menurut analisis hukum modul?',
+        options: [
+          'Perda bebas mengatur hukuman pidana penjara melebihi KUHP nasional',
+          'Pembentukan Perda harus tunduk pada UU No. 12 Tahun 2011 dan UU No. 23 Tahun 2014, sehingga tidak boleh mengambil alih kewenangan hukum pidana materiil pemerintah pusat',
+          'DPRD dapat mengesampingkan UUD 1945 demi ketertiban daerah',
+          'Perda tidak perlu melalui harmonisasi peraturan perundang-undangan'
+        ],
+        answer: 1,
+        explanation: 'Pembentukan Perda oleh DPRD DKI Jakarta harus tunduk pada UU No. 12 Tahun 2011 tentang Pembentukan Peraturan Perundang-undangan dan UU No. 23 Tahun 2014 tentang Pemerintahan Daerah, sehingga tidak boleh mengambil alih kewenangan hukum pidana materiil pemerintah pusat.'
+      }
+    ];
+
+    const GLOSSARY_ITEMS = [
+      { term: 'Hak Asasi Manusia (HAM)', category: 'Nasional', def: 'Seperangkat hak dasar yang melekat pada setiap manusia sejak lahir, bersifat universal, hakiki, tidak dapat dicabut secara sewenang-wenang, tidak dapat dibagi, saling berhubungan, dan wajib dihormati, dilindungi, serta dipenuhi oleh negara.' },
+      { term: 'Pasal 28J UUD 1945', category: 'Nasional', def: 'Ketentuan konstitusional yang mengatur kewajiban menghormati hak orang lain serta pembatasan pelaksanaan hak dan kebebasan berdasarkan undang-undang demi pertimbangan moral, nilai agama, keamanan, dan ketertiban umum.' },
+      { term: 'Non-Diskriminasi', category: 'Nasional', def: 'Prinsip hukum yang menegaskan bahwa setiap manusia memiliki kedudukan dan hak yang sama di hadapan hukum serta tidak boleh diperlakukan berbeda secara tidak adil atas dasar apa pun (UUD 1945 Pasal 28I ayat 2).' },
+      { term: 'UDHR (DUHAM 1948)', category: 'Internasional', def: 'Universal Declaration of Human Rights atau Deklarasi Universal Hak Asasi Manusia Tahun 1948, berisi 30 pasal mengenai hak-hak dasar manusia seperti hak hidup, kebebasan, pendidikan, dan persamaan di hadapan hukum.' },
+      { term: 'ICCPR (1966)', category: 'Internasional', def: 'International Covenant on Civil and Political Rights; perjanjian internasional hak sipil dan politik yang diratifikasi Indonesia melalui UU No. 12 Tahun 2005 (termasuk Pasal 17 tentang privasi dan Pasal 26 tentang persamaan hukum).' },
+      { term: 'ICESCR (1966)', category: 'Internasional', def: 'International Covenant on Economic, Social and Cultural Rights; kovenan internasional yang mengatur hak ekonomi, sosial, dan budaya seperti pendidikan, pekerjaan, kesehatan, dan kehidupan yang layak.' },
+      { term: 'CEDAW, CAT, CRC & CRPD', category: 'Internasional', def: 'Empat konvensi spesifik utama PBB: CEDAW (1979) penghapusan diskriminasi perempuan; CAT (1984) anti-penyiksaan; CRC (1989) hak anak; dan CRPD (2006) hak penyandang disabilitas.' },
+      { term: 'Prinsip-Prinsip Yogyakarta', category: 'Internasional', def: 'Pedoman global (bersifat soft law) bagi negara-negara untuk menerapkan standar hukum HAM internasional terkait orientasi seksual dan identitas gender.' },
+      { term: 'Toonen v. Australia', category: 'Internasional', def: 'Putusan penting Komite HAM PBB yang menentang kriminalisasi hubungan sesama jenis berdasarkan jaminan hak atas privasi dan kesetaraan dalam ICCPR.' },
+      { term: 'Universalisme vs Relativisme Budaya', category: 'Internasional', def: 'Dua kutub pemikiran HAM global: Universalisme mendorong kesetaraan penuh secara seragam di negara-negara Barat, sedangkan Relativisme Budaya membatasinya berdasarkan nilai agama serta moralitas lokal di banyak negara Asia dan Timur Tengah.' },
+      { term: 'SOGIESC', category: 'SOGIESC', def: 'Akronim dari Sexual Orientation (Orientasi Seksual), Gender Identity (Identitas Gender), Gender Expression (Ekspresi Gender), dan Sex Characteristics (Karakteristik Seks), digunakan PBB (OHCHR & UNHCR) untuk menganalisis keragaman gender dan seksualitas secara terpisah.' },
+      { term: 'Eigenrichting (Main Hakim Sendiri)', category: 'Analisis Kasus', def: 'Tindakan menghakimi, merampas atribut, atau melakukan penganiayaan fisik terhadap pihak lain secara sepihak tanpa proses hukum yang sah; merupakan tindak pidana yang wajib diproses hukum dalam negara hukum.' },
+      { term: 'Kewenangan Perda (UU 12/2011 & UU 23/2014)', category: 'Analisis Kasus', def: 'Batasan konstitusional pembentukan Peraturan Daerah oleh DPRD agar tidak mengambil alih kewenangan hukum pidana materiil pemerintah pusat.' }
+    ];
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT & LOCALSTORAGE SYNC
+    // =========================================================================
+    const STORAGE_KEY = 'marvel_emodul_ham_lgbt_issue01_2026';
+
+    let appState = {
+      currentModule: 'beranda',
+      completedModules: [], // ['kb1', 'kb2', 'kb3', 'kasus', 'evaluasi']
+      kb1Tab: 'nasional', // 'nasional' | 'internasional'
+      instrumenFilter: 'Semua',
+      instrumenSearch: '',
+      expandedSogiesc: 'SO', // 'SO' | 'GI' | 'GE' | 'SC' | null
+      kb3Tab: 'nasional', // 'nasional' | 'internasional'
+      caseStep: 1, // 1..4
+      caseReflection: {
+        q1: '',
+        q2: '',
+        submitted: false
+      },
+      evalTab: 'kuis', // 'kuis' | 'glosarium'
+      quizState: {
+        answers: {},
+        submitted: false,
+        score: 0
+      },
+      glossarySearch: '',
+      glossaryCategory: 'Semua'
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = {
+            ...appState,
+            ...parsed,
+            caseReflection: { ...appState.caseReflection, ...(parsed.caseReflection || {}) },
+            quizState: { ...appState.quizState, ...(parsed.quizState || {}) }
+          };
+        }
+      } catch (err) {
+        console.warn('Storage read error:', err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        console.warn('Storage write error:', err);
+      }
+    }
+
+    function showToast(message, bgClass = 'bg-marvel-yellow text-marvel-ink') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto comic-panel-sm ${bgClass} flex items-center gap-2.5 px-4 py-3 font-comic tracking-wide text-base transform transition-all duration-300 translate-y-2 opacity-0`;
+      toast.innerHTML = `<span>💥</span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // =========================================================================
+    // 3. NAVIGATION & PROGRESS LOGIC
+    // =========================================================================
+    function isModuleCompleted(id) {
+      return appState.completedModules.includes(id);
+    }
+
+    function toggleCompleteModule(id) {
+      const idx = appState.completedModules.indexOf(id);
+      if (idx === -1) {
+        appState.completedModules.push(id);
+        showToast(`EXCELSIOR! ${id.toUpperCase()} SELESAI & EMBLEM TERKUMPUL!`, 'bg-marvel-yellow text-marvel-ink');
+      } else {
+        appState.completedModules.splice(idx, 1);
+        showToast(`Status selesai ${id.toUpperCase()} dibatalkan.`, 'bg-white text-marvel-ink');
+      }
+      saveState();
+      renderApp();
+    }
+
+    function markCompletedSilently(id) {
+      if (!appState.completedModules.includes(id) && TRACKABLE_IDS.includes(id)) {
+        appState.completedModules.push(id);
+        saveState();
+      }
+    }
+
+    function resetAllProgress() {
+      appState.completedModules = [];
+      appState.quizState = { answers: {}, submitted: false, score: 0 };
+      appState.caseReflection = { q1: '', q2: '', submitted: false };
+      saveState();
+      renderApp();
+      showToast('ISSUE DI-RESET! Semua progres pembaca & kuis kembali ke awal.', 'bg-marvel-red text-white');
+    }
+
+    function navigateTo(moduleId, subTab = null) {
+      appState.currentModule = moduleId;
+      if (moduleId === 'evaluasi' && subTab) {
+        appState.evalTab = subTab;
+      }
+      saveState();
+      toggleMobileSidebar(false);
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goPrevModule() {
+      const idx = MODULES.findIndex(m => m.id === appState.currentModule);
+      if (idx > 0) navigateTo(MODULES[idx - 1].id);
+    }
+
+    function goNextModule() {
+      const idx = MODULES.findIndex(m => m.id === appState.currentModule);
+      if (idx < MODULES.length - 1) navigateTo(MODULES[idx + 1].id);
+    }
+
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 4. RENDER MARVEL COMIC SHELL (SIDEBAR, HEADER, FOOTER)
+    // =========================================================================
+    function renderShell() {
+      const completedCount = TRACKABLE_IDS.filter(id => appState.completedModules.includes(id)).length;
+      const pct = Math.round((completedCount / TRACKABLE_IDS.length) * 100);
+
+      document.getElementById('sidebarProgressPct').textContent = `${pct}%`;
+      document.getElementById('sidebarProgressBar').style.width = `${pct}%`;
+      document.getElementById('sidebarProgressText').textContent = `${completedCount}/5 CHAPTER SELESAI`;
+
+      // Render 5 Collected Comic Emblems
+      const starsEl = document.getElementById('sidebarStars');
+      starsEl.innerHTML = TRACKABLE_IDS.map(id => {
+        const earned = isModuleCompleted(id);
+        return `<span title="${id.toUpperCase()}" class="inline-block transition-transform ${earned ? 'scale-110' : 'opacity-25 grayscale'}">🛡️</span>`;
+      }).join('');
+
+      // Render Comic Strip Chapter Tabs
+      const navEl = document.getElementById('sidebarNav');
+      navEl.innerHTML = MODULES.map(mod => {
+        const active = appState.currentModule === mod.id;
+        const done = isModuleCompleted(mod.id);
+        return `
+          <button onclick="navigateTo('${mod.id}')"
+            class="w-full text-left px-3 py-2.5 comic-btn flex items-center justify-between gap-2 cursor-pointer ${
+              active
+                ? `${mod.badgeBg} -rotate-1`
+                : 'bg-white text-marvel-ink hover:bg-amber-50'
+            }">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-8 h-8 border-2 border-marvel-ink bg-white text-marvel-ink flex items-center justify-center text-base shrink-0">${mod.icon}</span>
+              <div class="min-w-0">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.2 bg-marvel-ink text-marvel-yellow inline-block">${mod.code}</span>
+                <span class="font-comic text-base tracking-wide block truncate mt-0.5">${mod.shortTitle}</span>
+              </div>
+            </div>
+            ${done
+              ? `<span class="px-1.5 py-0.5 bg-marvel-yellow text-marvel-ink border-2 border-marvel-ink font-mono text-[10px] font-bold shrink-0">★ OK</span>`
+              : TRACKABLE_IDS.includes(mod.id)
+                ? `<span class="w-3 h-3 border-2 border-marvel-ink bg-white shrink-0"></span>`
+                : ''
+            }
+          </button>
+        `;
+      }).join('');
+
+      const currentObj = MODULES.find(m => m.id === appState.currentModule) || MODULES[0];
+      document.getElementById('topbarBreadcrumb').textContent = currentObj.shortTitle;
+      document.getElementById('topbarTitle').textContent = currentObj.title;
+
+      const currentIdx = MODULES.findIndex(m => m.id === appState.currentModule);
+      document.getElementById('btnPrevModule').disabled = currentIdx <= 0;
+      document.getElementById('btnNextModule').disabled = currentIdx >= MODULES.length - 1;
+
+      const bottomCompleteEl = document.getElementById('bottomCompleteContainer');
+      if (TRACKABLE_IDS.includes(appState.currentModule)) {
+        const done = isModuleCompleted(appState.currentModule);
+        bottomCompleteEl.innerHTML = `
+          <button onclick="toggleCompleteModule('${appState.currentModule}')"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 comic-btn font-comic text-base tracking-wide cursor-pointer ${
+              done
+                ? 'bg-marvel-yellow text-marvel-ink'
+                : 'bg-marvel-red text-white'
+            }">
+            <span>${done ? '🛡️ CHAPTER SELESAI! (EMBLEM TERKUMPUL)' : '✅ TANDAI CHAPTER SELESAI'}</span>
+          </button>
+        `;
+      } else {
+        bottomCompleteEl.innerHTML = '';
+      }
+    }
+
+    // =========================================================================
+    // 5. COMIC CHAPTER VIEWS
+    // =========================================================================
+
+    // --- COVER / PETA KONSEP ---
+    function renderBeranda() {
+      const completedCount = TRACKABLE_IDS.filter(id => appState.completedModules.includes(id)).length;
+      const pct = Math.round((completedCount / TRACKABLE_IDS.length) * 100);
+
+      const chapterCards = [
+        {
+          id: 'kb1',
+          chapter: 'CHAPTER I • KEGIATAN BELAJAR 1',
+          title: 'Pengertian, Dasar Hukum, dan Ciri-Ciri HAM (Skala Nasional & Internasional)',
+          desc: 'Kupas tuntas HAM Skala Nasional (Pancasila Sila ke-2, UUD 1945 Pasal 27 & 28A–28J, UU No. 39/1999, UU No. 26/2000, Tap MPR XVII/MPR/1998) dan Skala Internasional (Piagam PBB 1945, UDHR 1948, ICCPR, ICESCR, CEDAW, CAT, CRC, CRPD).',
+          icon: '🛡️',
+          headerBg: 'bg-marvel-blue text-white'
+        },
+        {
+          id: 'kb2',
+          chapter: 'CHAPTER II • KEGIATAN BELAJAR 2',
+          title: 'Pengertian dan Kerangka LGBT dalam Perspektif Global',
+          desc: 'Pahami istilah payung LGBT / LGBTQ+ / LGBTIQ+, 4 pilar kerangka SOGIESC PBB (OHCHR & UNHCR), 8 istilah global, serta sudut pandang hukum internasional.',
+          icon: '🌐',
+          headerBg: 'bg-marvel-red text-white'
+        },
+        {
+          id: 'kb3',
+          chapter: 'CHAPTER III • KEGIATAN BELAJAR 3',
+          title: 'Pandangan HAM terhadap LGBT (Skala Nasional & Internasional)',
+          desc: 'Komparasi regulasi Indonesia (UUD 1945 Pasal 28G, 28I, 28J; UU No. 39/1999; UU No. 12/2005; UU No. 1/1974) dengan landasan global (Toonen v. Australia, Prinsip Yogyakarta) dan kutub Universalisme vs Relativisme Budaya.',
+          icon: '⚖️',
+          headerBg: 'bg-marvel-yellow text-marvel-ink'
+        },
+        {
+          id: 'kasus',
+          chapter: 'CASE FILE • STUDI KASUS AKTUAL',
+          title: "Insiden Atribut LGBTQ+ dalam Women's March Jakarta 2026",
+          desc: 'Bedah berkas hukum insiden Monas 7 November 2026: kebebasan berpendapat vs kesusilaan, larangan main hakim sendiri (eigenrichting), dan batas kewenangan Perda DPRD DKI Jakarta.',
+          icon: '📁',
+          headerBg: 'bg-marvel-red text-white'
+        }
+      ];
+
+      return `
+        <div class="animate-page-turn space-y-8">
+          <!-- Classic Marvel Comic Cover Splash Panel -->
+          <section class="relative comic-panel-lg bg-gradient-to-br from-marvel-blue via-[#004494] to-marvel-ink p-6 sm:p-8 lg:p-10 text-white overflow-hidden">
+            <div class="absolute inset-0 halftone-overlay pointer-events-none"></div>
+
+            <div class="relative z-10 space-y-4">
+              <!-- Top Issue Metadata Ribbon -->
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="narration-box px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-wider -rotate-1">
+                  ★ DALAM EDISI SPESIAL INI • PENDIDIKAN KEWARGANEGARAAN &amp; HUKUM
+                </span>
+                <span class="px-3 py-1 bg-marvel-red text-white border-2 border-marvel-ink font-mono text-xs font-bold shadow-[3px_3px_0px_#111111] rotate-1">
+                  ISSUE #01 • DEC 2026
+                </span>
+              </div>
+
+              <!-- Bold Comic Splash Headline -->
+              <h1 class="font-comic text-4xl sm:text-5xl lg:text-6xl leading-none text-marvel-yellow marvel-title-stroke">
+                HAK ASASI MANUSIA (HAM):
+                <span class="block text-white mt-1.5">Konsep Dasar, Regulasi, dan Perspektif terhadap LGBT</span>
+              </h1>
+
+              <!-- Yellow Comic Narration Box -->
+              <div class="narration-box p-3.5 sm:p-4 max-w-3xl">
+                <p class="font-caption font-bold text-sm sm:text-base text-marvel-ink leading-snug">
+                  "Kajian Komparatif dalam Skala Nasional dan Internasional serta Analisis Studi Kasus — Disajikan lengkap dalam format komik edukasi interaktif!"
+                </p>
+              </div>
+
+              <!-- Heroic Action CTAs -->
+              <div class="pt-2 flex flex-wrap items-center gap-3.5">
+                <button onclick="navigateTo('kb1')" class="inline-flex items-center gap-2 px-6 py-3.5 comic-btn bg-marvel-red text-white font-comic text-lg tracking-wider cursor-pointer">
+                  <span>⚡ MULAI BACA CHAPTER I</span>
+                </button>
+                <button onclick="navigateTo('evaluasi', 'kuis')" class="inline-flex items-center gap-2 px-5 py-3.5 comic-btn bg-marvel-yellow text-marvel-ink font-comic text-lg tracking-wider cursor-pointer">
+                  <span>💥 UJI SKOR KUIS (10 SOAL)</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Reader Progress & Comic Issue Guide Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Reader Progress Panel -->
+            <div class="comic-panel bg-white p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-2.5 py-0.5 bg-marvel-red text-white border-2 border-marvel-ink font-mono text-xs font-bold">STATUS PEMBACA</span>
+                  <span class="font-comic text-2xl text-marvel-blue">${pct}%</span>
+                </div>
+                <h3 class="font-comic text-xl tracking-wide text-marvel-ink mb-1">Koleksi Emblem Issue #01</h3>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-4">
+                  Selesaikan setiap chapter dan kumpulkan seluruh <strong>5 Emblem Pelindung HAM</strong> untuk membuka Sertifikat Kelulusan Marvel-Style!
+                </p>
+              </div>
+              <div class="space-y-2.5">
+                <div class="w-full h-5 bg-marvel-paper border-3 border-marvel-ink p-0.5 overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-marvel-red via-marvel-yellow to-marvel-blue transition-all duration-500" style="width: ${pct}%"></div>
+                </div>
+                <div class="flex items-center justify-between font-mono text-xs font-bold">
+                  <span>${completedCount} / 5 CHAPTER</span>
+                  <span class="text-marvel-red">${appState.quizState.submitted ? 'SKOR KUIS: ' + appState.quizState.score : 'KUIS: BELUM'}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panduan Membaca Komik Edukasi -->
+            <div class="lg:col-span-2 comic-panel bg-[#F3EFE2] p-6 space-y-3">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-0.5 bg-marvel-blue text-white border-2 border-marvel-ink font-mono text-xs font-bold">PANDUAN KOMIK</span>
+                <h3 class="font-comic text-xl tracking-wide text-marvel-ink">Capaian &amp; Fitur Interaktif E-Modul</h3>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                <div class="comic-panel-sm bg-white p-3.5">
+                  <strong class="font-comic text-marvel-red text-base tracking-wide block mb-0.5">1. Komparasi Nasional &amp; Global</strong>
+                  Bandingkan konstitusi Indonesia (UUD 1945 &amp; UU HAM) dengan 8 instrumen hukum PBB dalam satu klik.
+                </div>
+                <div class="comic-panel-sm bg-white p-3.5">
+                  <strong class="font-comic text-marvel-blue text-base tracking-wide block mb-0.5">2. Kartu Trading &amp; Flip Panel</strong>
+                  Klik kartu ciri-ciri HAM untuk membaliknya dan buka detail 4 pilar kerangka SOGIESC PBB.
+                </div>
+                <div class="comic-panel-sm bg-white p-3.5">
+                  <strong class="font-comic text-marvel-ink bg-marvel-yellow px-1.5 inline-block text-base tracking-wide mb-0.5">3. Berkas Kasus WMJ 2026</strong>
+                  Analisis kasus aktual Monas 7 November 2026 melalui 4 panel hukum dan lembar refleksi siswa.
+                </div>
+                <div class="comic-panel-sm bg-white p-3.5">
+                  <strong class="font-comic text-marvel-red text-base tracking-wide block mb-0.5">4. Kuis 10 Soal &amp; Sertifikat</strong>
+                  Kerjakan evaluasi akhir dengan pembahasan hukum lengkap dan cetak sertifikat kelulusanmu!
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="comic-slash-bar"></div>
+
+          <!-- Peta Konsep & Daftar Materi 4 Panel Utama -->
+          <section class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span class="narration-box inline-block px-3 py-0.5 font-mono text-xs font-bold -rotate-1">PETA KONSEP &amp; DAFTAR MATERI E-MODUL</span>
+                <h2 class="font-comic text-3xl text-marvel-ink tracking-wide mt-1.5">Pilih Chapter untuk Membaca</h2>
+              </div>
+              <span class="font-mono text-xs font-bold bg-white px-3 py-1.5 border-2 border-marvel-ink shadow-[2px_2px_0px_#111111]">
+                👆 KLIK PANEL UNTUK MEMBUKA CHAPTER
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              ${chapterCards.map(ch => {
+                const done = isModuleCompleted(ch.id);
+                return `
+                  <div onclick="navigateTo('${ch.id}')" class="group comic-panel bg-white hover:bg-amber-50/40 overflow-hidden transition-transform hover:-translate-y-1 cursor-pointer flex flex-col justify-between">
+                    <div>
+                      <div class="px-4 py-2.5 ${ch.headerBg} border-b-3 border-marvel-ink flex items-center justify-between gap-2">
+                        <span class="font-mono text-xs font-bold tracking-wider flex items-center gap-1.5">
+                          <span>${ch.icon}</span> ${ch.chapter}
+                        </span>
+                        ${done
+                          ? '<span class="px-2 py-0.5 bg-marvel-yellow text-marvel-ink border-2 border-marvel-ink font-mono text-[10px] font-bold">★ SELESAI</span>'
+                          : '<span class="font-comic text-sm tracking-wider group-hover:translate-x-1 transition-transform">BACA ▶</span>'
+                        }
+                      </div>
+                      <div class="p-5">
+                        <h3 class="font-comic text-xl text-marvel-ink tracking-wide group-hover:text-marvel-red transition mb-2">${ch.title}</h3>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${ch.desc}</p>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // --- CHAPTER I: KEGIATAN BELAJAR 1 ---
+    function setKb1Tab(tab) {
+      appState.kb1Tab = tab;
+      saveState();
+      renderMainContent();
+    }
+
+    function updateInstrumenFilter(val) {
+      appState.instrumenFilter = val;
+      renderMainContent();
+    }
+
+    function updateInstrumenSearch(val) {
+      appState.instrumenSearch = val;
+      renderMainContent();
+      const input = document.getElementById('instrumenSearchInput');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    function renderKb1() {
+      const tab = appState.kb1Tab;
+
+      const filteredInstrumen = INSTRUMEN_INTERNASIONAL.filter(item => {
+        const matchCat = appState.instrumenFilter === 'Semua' || item.kategori === appState.instrumenFilter;
+        const q = appState.instrumenSearch.toLowerCase().trim();
+        const matchSearch = !q || item.instrumen.toLowerCase().includes(q) || item.keterangan.toLowerCase().includes(q) || item.tahun.includes(q);
+        return matchCat && matchSearch;
+      });
+
+      return `
+        <div class="animate-page-turn space-y-6">
+          <!-- Chapter I Banner -->
+          <div class="comic-panel bg-marvel-blue p-6 text-white relative overflow-hidden">
+            <div class="absolute inset-0 halftone-overlay pointer-events-none"></div>
+            <div class="relative z-10">
+              <span class="narration-box inline-block px-3 py-0.5 font-mono text-xs font-bold mb-2">
+                CHAPTER I • KEGIATAN BELAJAR 1
+              </span>
+              <h1 class="font-comic text-3xl sm:text-4xl text-white marvel-title-stroke">
+                Pengertian, Dasar Hukum, dan Ciri-Ciri HAM
+              </h1>
+              <p class="text-xs sm:text-sm font-semibold text-marvel-ink bg-white p-3 border-3 border-marvel-ink mt-3 shadow-[3px_3px_0px_#111111]">
+                Pilih panel perbandingan di bawah untuk mempelajari konsep, ciri-ciri, dan dasar hukum HAM dalam <strong>Skala Nasional (Indonesia)</strong> maupun <strong>Skala Internasional (PBB)</strong>.
+              </p>
+
+              <!-- Sub-Tab Switcher -->
+              <div class="mt-4 flex flex-wrap gap-3">
+                <button onclick="setKb1Tab('nasional')" class="px-4 py-2.5 comic-btn font-comic text-base tracking-wide cursor-pointer ${
+                  tab === 'nasional'
+                    ? 'bg-marvel-yellow text-marvel-ink -rotate-1'
+                    : 'bg-white text-marvel-ink hover:bg-amber-50'
+                }">
+                  🇮🇩 PANEL A: SKALA NASIONAL (INDONESIA)
+                </button>
+                <button onclick="setKb1Tab('internasional')" class="px-4 py-2.5 comic-btn font-comic text-base tracking-wide cursor-pointer ${
+                  tab === 'internasional'
+                    ? 'bg-marvel-red text-white -rotate-1'
+                    : 'bg-white text-marvel-ink hover:bg-red-50'
+                }">
+                  🌍 PANEL B: SKALA INTERNASIONAL (PBB)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          ${tab === 'nasional' ? `
+            <!-- BAGIAN A: HAM DALAM SKALA NASIONAL -->
+            <div class="space-y-6">
+              <!-- 1. Pengertian HAM Skala Nasional -->
+              <div class="comic-panel bg-white p-6 space-y-3">
+                <div class="flex items-center gap-2.5 border-b-3 border-marvel-ink pb-2.5">
+                  <span class="w-9 h-9 bg-marvel-red text-white border-3 border-marvel-ink font-comic text-xl flex items-center justify-center shrink-0">1</span>
+                  <h2 class="font-comic text-2xl text-marvel-ink tracking-wide">A.1. Pengertian HAM Skala Nasional</h2>
+                </div>
+                <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
+                  <strong>Hak Asasi Manusia (HAM) dalam skala nasional</strong> adalah seperangkat hak dasar yang melekat pada setiap manusia sejak lahir dan wajib dihormati, dilindungi, serta dipenuhi oleh negara Indonesia. HAM menjadi dasar bagi setiap orang untuk memperoleh perlakuan yang adil, kebebasan, keamanan, dan kehidupan yang layak tanpa adanya diskriminasi berdasarkan suku, agama, ras, jenis kelamin, maupun status sosial.
+                </p>
+                <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
+                  Dalam konteks Indonesia, negara memiliki tanggung jawab untuk menjamin hak masyarakat, seperti hak mendapatkan pendidikan, kesehatan, pekerjaan, kebebasan berpendapat, perlindungan hukum, dan lingkungan hidup yang baik dan sehat. Dengan demikian, HAM tidak hanya menjadi hak yang dimiliki setiap individu, tetapi juga menjadi <strong>kewajiban negara</strong> untuk memastikan hak-hak tersebut terlindungi dan terpenuhi melalui penerapan hukum yang adil.
+                </p>
+              </div>
+
+              <!-- 2. Dasar Hukum HAM di Indonesia (6 Landasan) -->
+              <div class="comic-panel bg-[#F3EFE2] p-6 space-y-4">
+                <div class="flex items-center gap-2.5 border-b-3 border-marvel-ink pb-2.5">
+                  <span class="w-9 h-9 bg-marvel-blue text-white border-3 border-marvel-ink font-comic text-xl flex items-center justify-center shrink-0">2</span>
+                  <h2 class="font-comic text-2xl text-marvel-ink tracking-wide">A.2. Dasar Hukum HAM di Indonesia (6 Landasan Utama)</h2>
+                </div>
+                <p class="text-xs sm:text-sm font-semibold text-slate-800">Beberapa dasar hukum yang menjadi landasan perlindungan HAM di Indonesia adalah:</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  ${DASAR_HUKUM_NASIONAL_KB1.map(item => `
+                    <div class="comic-panel-sm bg-white p-4 flex items-start gap-3.5 hover:-translate-y-0.5 transition-transform">
+                      <span class="w-9 h-9 ${item.badgeColor} border-3 border-marvel-ink font-comic text-xl flex items-center justify-center shrink-0 mt-0.5">
+                        ${item.no}
+                      </span>
+                      <div>
+                        <h3 class="font-comic text-lg tracking-wide text-marvel-ink">${item.nama}</h3>
+                        <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">${item.uraian}</p>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- 3. Ciri-Ciri HAM Nasional (Comic Flip Cards) -->
+              <div class="comic-panel bg-white p-6 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-3 border-marvel-ink pb-2.5">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 bg-marvel-yellow text-marvel-ink border-3 border-marvel-ink font-comic text-xl flex items-center justify-center shrink-0">3</span>
+                    <h2 class="font-comic text-2xl text-marvel-ink tracking-wide">A.3. Ciri-Ciri Hak Asasi Manusia (Nasional)</h2>
+                  </div>
+                  <span class="narration-box inline-block px-3 py-1 font-mono text-xs font-bold -rotate-1">
+                    👆 KLIK KARTU UNTUK MEMBALIK PANEL!
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  ${CIRI_HAM_NASIONAL.map(c => `
+                    <div onclick="this.classList.toggle('flipped')" class="flip-card h-44">
+                      <div class="flip-card-inner">
+                        <div class="flip-card-front comic-panel bg-[#F9F7F0] overflow-hidden flex flex-col justify-between">
+                          <div class="px-3.5 py-2 ${c.headerBg} border-b-3 border-marvel-ink flex items-center justify-between font-mono text-xs font-bold">
+                            <span>CIRI NASIONAL #${c.no}</span>
+                            <span>BALIK ↻</span>
+                          </div>
+                          <div class="p-4 flex-1 flex items-center justify-center text-center">
+                            <h3 class="font-comic text-xl text-marvel-ink tracking-wide leading-snug">
+                              ${c.title}
+                            </h3>
+                          </div>
+                        </div>
+                        <div class="flip-card-back comic-panel bg-marvel-ink text-white p-5 flex flex-col justify-center">
+                          <span class="font-mono text-xs font-bold text-marvel-yellow uppercase mb-1.5">★ ${c.title}</span>
+                          <p class="text-xs sm:text-sm leading-relaxed text-slate-100">${c.desc}</p>
+                        </div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          ` : `
+            <!-- BAGIAN B: HAM DALAM SKALA INTERNASIONAL -->
+            <div class="space-y-6">
+              <!-- 1. Pengertian HAM Skala Internasional -->
+              <div class="comic-panel bg-white p-6 space-y-3">
+                <div class="flex items-center gap-2.5 border-b-3 border-marvel-ink pb-2.5">
+                  <span class="w-9 h-9 bg-marvel-blue text-white border-3 border-marvel-ink font-comic text-xl flex items-center justify-center shrink-0">1</span>
+                  <h2 class="font-comic text-2xl text-marvel-ink tracking-wide">B.1. Pengertian HAM Skala Internasional</h2>
+                </div>
+                <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
+                  <strong>Hak Asasi Manusia (HAM) dalam skala internasional</strong> adalah hak-hak dasar yang melekat pada setiap manusia sejak lahir dan berlaku secara universal di seluruh dunia, tanpa membedakan ras, suku, agama, jenis kelamin, bahasa, maupun kewarganegaraan.
+                </p>
+                <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
+                  Dalam lingkup internasional, HAM diakui dan dilindungi melalui berbagai aturan, deklarasi, dan perjanjian internasional, terutama yang dibentuk oleh <strong>Perserikatan Bangsa-Bangsa (PBB)</strong>. Tujuannya adalah menjamin setiap manusia mendapatkan perlindungan, kebebasan, keadilan, dan perlakuan yang sama serta bermartabat. Setiap negara juga memiliki tanggung jawab untuk menghormati, melindungi, dan memenuhi hak-hak tersebut.
+                </p>
+              </div>
+
+              <!-- 2. Ciri-Ciri HAM Skala Internasional (Comic Flip Cards) -->
+              <div class="comic-panel bg-[#F3EFE2] p-6 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-3 border-marvel-ink pb-2.5">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 bg-marvel-red text-white border-3 border-marvel-ink font-comic text-xl flex items-center justify-center shrink-0">2</span>
+                    <h2 class="font-comic text-2xl text-marvel-ink tracking-wide">B.2. Ciri-Ciri HAM dalam Skala Internasional</h2>
+                  </div>
+                  <span class="narration-box inline-block px-3 py-1 font-mono text-xs font-bold rotate-1">
+                    👆 KLIK KARTU UNTUK PENJELASAN!
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  ${CIRI_HAM_INTERNASIONAL.map(c => `
+                    <div onclick="this.classList.toggle('flipped')" class="flip-card h-48">
+                      <div class="flip-card-inner">
+                        <div class="flip-card-front comic-panel bg-white overflow-hidden flex flex-col justify-between">
+                          <div class="px-3.5 py-2 ${c.headerBg} border-b-3 border-marvel-ink flex items-center justify-between font-mono text-xs font-bold">
+                            <span>CIRI GLOBAL #${c.no}</span>
+                            <span>BALIK ↻</span>
+                          </div>
+                          <div class="p-4 flex-1 flex items-center justify-center text-center">
+                            <h3 class="font-comic text-xl text-marvel-ink tracking-wide leading-snug">
+                              ${c.title}
+                            </h3>
+                          </div>
+                        </div>
+                        <div class="flip-card-back comic-panel bg-marvel-ink text-white p-4 flex flex-col justify-center">
+                          <span class="font-mono text-xs font-bold text-marvel-yellow uppercase mb-1">★ ${c.title}</span>
+                          <p class="text-xs leading-relaxed text-slate-100">${c.desc}</p>
+                        </div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- 3. Tabel 8 Instrumen Hukum Internasional PBB -->
+              <div class="comic-panel bg-white p-6 space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-3 border-marvel-ink pb-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 bg-marvel-yellow text-marvel-ink border-3 border-marvel-ink font-comic text-xl flex items-center justify-center shrink-0">3</span>
+                    <div>
+                      <h2 class="font-comic text-2xl text-marvel-ink tracking-wide">B.3. Dasar Hukum HAM dalam Skala Internasional</h2>
+                      <p class="text-xs font-semibold text-slate-600">Arsip 8 Instrumen Hukum PBB (Cari atau saring berdasarkan kategori)</p>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col sm:flex-row gap-2.5">
+                    <input id="instrumenSearchInput" type="text" value="${appState.instrumenSearch}" oninput="updateInstrumenSearch(this.value)"
+                      placeholder="Cari instrumen / tahun..."
+                      class="px-3.5 py-2 bg-marvel-paper border-3 border-marvel-ink font-sans text-xs sm:text-sm font-semibold focus:outline-none focus:bg-marvel-yellow/25" />
+                    <select onchange="updateInstrumenFilter(this.value)"
+                      class="px-3.5 py-2 bg-marvel-yellow border-3 border-marvel-ink font-comic text-base tracking-wide focus:outline-none cursor-pointer">
+                      ${['Semua', 'Piagam & Deklarasi', 'Kovenan Umum', 'Konvensi Spesifik'].map(cat => `
+                        <option value="${cat}" ${appState.instrumenFilter === cat ? 'selected' : ''}>Kategori: ${cat}</option>
+                      `).join('')}
+                    </select>
+                  </div>
+                </div>
+
+                <div class="overflow-x-auto border-3 border-marvel-ink shadow-[4px_4px_0px_#111111]">
+                  <table class="w-full text-left border-collapse">
+                    <thead>
+                      <tr class="bg-marvel-blue text-white border-b-3 border-marvel-ink font-comic text-base tracking-wider">
+                        <th class="py-3 px-4 w-14 text-center border-r-3 border-marvel-ink">No.</th>
+                        <th class="py-3 px-4 w-1/3 border-r-3 border-marvel-ink">Instrumen Hukum Internasional</th>
+                        <th class="py-3 px-4">Keterangan &amp; Ruang Lingkup</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y-3 divide-marvel-ink text-xs sm:text-sm">
+                      ${filteredInstrumen.length ? filteredInstrumen.map((row, idx) => `
+                        <tr class="${idx % 2 === 0 ? 'bg-white' : 'bg-[#F9F7F0]'} hover:bg-marvel-yellow/20 transition">
+                          <td class="py-3.5 px-4 text-center font-comic text-lg border-r-3 border-marvel-ink">${row.no}.</td>
+                          <td class="py-3.5 px-4 border-r-3 border-marvel-ink">
+                            <div class="font-bold text-marvel-ink">${row.instrumen}</div>
+                            <span class="inline-block mt-1.5 px-2 py-0.5 bg-marvel-yellow border-2 border-marvel-ink font-mono text-[10px] font-bold">
+                              ${row.kategori}
+                            </span>
+                          </td>
+                          <td class="py-3.5 px-4 text-slate-800 leading-relaxed">${row.keterangan}</td>
+                        </tr>
+                      `).join('') : `
+                        <tr>
+                          <td colspan="3" class="py-8 text-center font-comic text-xl text-slate-600">
+                            TIDAK ADA INSTRUMEN HUKUM YANG COCOK DENGAN PENCARIAN.
+                          </td>
+                        </tr>
+                      `}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // --- CHAPTER II: KEGIATAN BELAJAR 2 (SOGIESC & ISTILAH GLOBAL) ---
+    function toggleSogiescCard(code) {
+      appState.expandedSogiesc = appState.expandedSogiesc === code ? null : code;
+      saveState();
+      renderMainContent();
+    }
+
+    function renderKb2() {
+      return `
+        <div class="animate-page-turn space-y-6">
+          <!-- Chapter II Banner -->
+          <div class="comic-panel bg-marvel-red p-6 text-white relative overflow-hidden">
+            <div class="absolute inset-0 halftone-overlay pointer-events-none"></div>
+            <div class="relative z-10">
+              <span class="narration-box inline-block px-3 py-0.5 font-mono text-xs font-bold mb-2">
+                CHAPTER II • KEGIATAN BELAJAR 2
+              </span>
+              <h1 class="font-comic text-3xl sm:text-4xl text-white marvel-title-stroke">
+                Pengertian dan Kerangka LGBT dalam Perspektif Global
+              </h1>
+              <div class="mt-3 p-4 bg-white text-marvel-ink border-3 border-marvel-ink text-xs sm:text-sm leading-relaxed shadow-[3px_3px_0px_#111111]">
+                Pada skala internasional, <strong>LGBT</strong> (sering diperluas menjadi <strong>LGBTQ+</strong>, <strong>LGBTI</strong>, atau <strong>LGBTIQ+</strong>) adalah istilah payung bagi individu dengan keragaman orientasi seksual, identitas atau ekspresi gender, maupun karakteristik seks di luar norma heteroseksual dan biner gender tradisional. Lembaga global seperti <strong>PBB (termasuk OHCHR dan UNHCR)</strong> kerap membahas hal ini melalui kerangka <strong>SOGIESC</strong> (<em>Sexual Orientation, Gender Identity, Gender Expression, and Sex Characteristics</em>).
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Pilar Kerangka SOGIESC Interaktif -->
+          <div class="comic-panel bg-[#F3EFE2] p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-3 border-marvel-ink pb-2.5">
+              <div>
+                <span class="px-2.5 py-0.5 bg-marvel-blue text-white border-2 border-marvel-ink font-mono text-xs font-bold">KERANGKA PBB (OHCHR &amp; UNHCR)</span>
+                <h2 class="font-comic text-2xl text-marvel-ink tracking-wide mt-1">4 Pilar Kerangka SOGIESC</h2>
+              </div>
+              <span class="narration-box font-mono text-xs font-bold px-3 py-1">
+                👆 KLIK PILAR UNTUK PERLUAS DETAIL
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${SOGIESC_PILLARS.map(p => {
+                const isOpen = appState.expandedSogiesc === p.code;
+                return `
+                  <div onclick="toggleSogiescCard('${p.code}')" class="comic-panel bg-white p-4 cursor-pointer transition-transform hover:-translate-y-1 flex flex-col justify-between ${isOpen ? 'ring-4 ring-marvel-red' : ''}">
+                    <div>
+                      <div class="flex items-center justify-between mb-3">
+                        <span class="w-12 h-12 ${p.bg} border-3 border-marvel-ink font-comic text-2xl tracking-wider flex items-center justify-center shadow-[3px_3px_0px_#111111]">
+                          ${p.code}
+                        </span>
+                        <span class="px-2 py-0.5 bg-marvel-paper border-2 border-marvel-ink font-mono text-[10px] font-bold">
+                          ${isOpen ? 'TUTUP ▲' : 'DETAIL ▼'}
+                        </span>
+                      </div>
+                      <h3 class="font-comic text-lg tracking-wide text-marvel-ink">${p.term}</h3>
+                      <span class="inline-block px-2 py-0.5 ${p.bg} border-2 border-marvel-ink font-mono text-[11px] font-bold mt-1 mb-2">
+                        ${p.indo}
+                      </span>
+                      <p class="text-xs text-slate-700 leading-relaxed">${p.shortDesc}</p>
+                    </div>
+
+                    ${isOpen ? `
+                      <div class="mt-3 pt-3 border-t-2 border-dashed border-marvel-ink text-xs text-marvel-ink bg-marvel-paper p-2.5 font-medium leading-relaxed">
+                        <strong>Penjelasan Aspek:</strong> ${p.detailDesc}
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- 8 Kartu Trading Istilah Utama dalam Konteks Global -->
+          <div class="comic-panel bg-white p-6 space-y-4">
+            <div class="border-b-3 border-marvel-ink pb-2.5">
+              <span class="px-2.5 py-0.5 bg-marvel-red text-white border-2 border-marvel-ink font-mono text-xs font-bold">TERMINOLOGI GLOBAL</span>
+              <h2 class="font-comic text-2xl text-marvel-ink tracking-wide mt-1">A. Istilah-Istilah Utama dalam Konteks Global (LGBTQIA+)</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${LGBT_TERMS.map(item => `
+                <div class="comic-panel-sm bg-[#F9F7F0] p-4 flex items-start gap-3.5 hover:bg-white transition">
+                  <div class="w-11 h-11 ${item.color} border-3 border-marvel-ink font-comic text-2xl flex items-center justify-center shrink-0 mt-0.5 shadow-[2px_2px_0px_#111111]">
+                    ${item.badge}
+                  </div>
+                  <div>
+                    <h3 class="font-comic text-lg tracking-wide text-marvel-ink">${item.term}</h3>
+                    <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">${item.desc}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- B. Sudut Pandang Hukum dan HAM Internasional terhadap Kerangka SOGIESC -->
+          <div class="comic-panel bg-marvel-blue p-6 space-y-4 text-white">
+            <div class="flex items-center gap-2.5 border-b-3 border-white/30 pb-2.5">
+              <span class="narration-box px-3 py-0.5 font-mono text-xs font-bold">BAGIAN B</span>
+              <h2 class="font-comic text-2xl text-white marvel-title-stroke">Sudut Pandang Hukum dan HAM Internasional terhadap Kerangka SOGIESC</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-marvel-ink">
+              <div class="comic-panel-sm bg-white p-4 space-y-1.5">
+                <span class="inline-block px-2.5 py-0.5 bg-marvel-red text-white border-2 border-marvel-ink font-mono text-xs font-bold">PANEL 01</span>
+                <h3 class="font-comic text-lg tracking-wide text-marvel-ink">1. Prinsip Universalitas dan Non-Diskriminasi</h3>
+                <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+                  Badan HAM PBB menegaskan hak asasi manusia berlaku bagi semua orang tanpa diskriminasi, termasuk terkait SOGIESC.
+                </p>
+              </div>
+              <div class="comic-panel-sm bg-white p-4 space-y-1.5">
+                <span class="inline-block px-2.5 py-0.5 bg-marvel-yellow text-marvel-ink border-2 border-marvel-ink font-mono text-xs font-bold">PANEL 02</span>
+                <h3 class="font-comic text-lg tracking-wide text-marvel-ink">2. Empat Aspek Dibedakan</h3>
+                <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+                  Orientasi seksual (arah ketertarikan), identitas gender (pemaknaan diri internal), ekspresi gender (penampilan atau perilaku luar), dan karakteristik seks (kondisi biologis bawaan) dipahami sebagai aspek terpisah.
+                </p>
+              </div>
+              <div class="comic-panel-sm bg-white p-4 space-y-1.5">
+                <span class="inline-block px-2.5 py-0.5 bg-marvel-blue text-white border-2 border-marvel-ink font-mono text-xs font-bold">PANEL 03</span>
+                <h3 class="font-comic text-lg tracking-wide text-marvel-ink">3. Berbeda Antarnegara</h3>
+                <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+                  Aturan hukum, pengakuan identitas, dan penerimaan sosial sangat beragam di tiap negara sesuai budaya, sejarah, agama, dan sistem hukum setempat.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- CHAPTER III: KEGIATAN BELAJAR 3 (PANDANGAN HAM TERHADAP LGBT) ---
+    function setKb3Tab(tab) {
+      appState.kb3Tab = tab;
+      saveState();
+      renderMainContent();
+    }
+
+    function renderKb3() {
+      const tab = appState.kb3Tab;
+
+      return `
+        <div class="animate-page-turn space-y-6">
+          <!-- Chapter III Header -->
+          <div class="comic-panel bg-marvel-yellow p-6 text-marvel-ink relative overflow-hidden">
+            <div class="absolute inset-0 halftone-overlay pointer-events-none"></div>
+            <div class="relative z-10">
+              <span class="inline-block px-3 py-0.5 bg-marvel-ink text-marvel-yellow font-mono text-xs font-bold mb-2">
+                CHAPTER III • KEGIATAN BELAJAR 3
+              </span>
+              <h1 class="font-comic text-3xl sm:text-4xl text-marvel-ink tracking-wide">
+                Pandangan HAM terhadap LGBT (Skala Nasional &amp; Internasional)
+              </h1>
+              <p class="text-xs sm:text-sm font-semibold text-marvel-ink bg-white p-3 border-3 border-marvel-ink mt-3 shadow-[3px_3px_0px_#111111]">
+                Bandingkan bagaimana ketentuan HAM di Indonesia menjamin perlindungan setiap individu tanpa diskriminasi serta bagaimana dinamika perdebatan dan konsensus hukum HAM di tingkat internasional.
+              </p>
+
+              <div class="mt-4 flex flex-wrap gap-3">
+                <button onclick="setKb3Tab('nasional')" class="px-4 py-2.5 comic-btn font-comic text-base tracking-wide cursor-pointer ${
+                  tab === 'nasional'
+                    ? 'bg-marvel-red text-white -rotate-1'
+                    : 'bg-white text-marvel-ink hover:bg-red-50'
+                }">
+                  🇮🇩 BAGIAN A: SKALA NASIONAL DI INDONESIA
+                </button>
+                <button onclick="setKb3Tab('internasional')" class="px-4 py-2.5 comic-btn font-comic text-base tracking-wide cursor-pointer ${
+                  tab === 'internasional'
+                    ? 'bg-marvel-blue text-white -rotate-1'
+                    : 'bg-white text-marvel-ink hover:bg-blue-50'
+                }">
+                  🌐 BAGIAN B: SKALA INTERNASIONAL &amp; DINAMIKA GLOBAL
+                </button>
+              </div>
+            </div>
+          </div>
+
+          ${tab === 'nasional' ? `
+            <!-- BAGIAN A: NASIONAL DI INDONESIA -->
+            <div class="space-y-6">
+              <div class="comic-panel bg-white p-6 space-y-4">
+                <h2 class="font-comic text-2xl text-marvel-ink tracking-wide border-b-3 border-marvel-ink pb-2">
+                  A. Pandangan HAM terhadap LGBT secara Nasional di Indonesia
+                </h2>
+                <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
+                  Pandangan HAM terhadap LGBT di Indonesia merupakan persoalan yang berkaitan dengan hak individu, kesetaraan di hadapan hukum, kebebasan pribadi, serta nilai agama, moral, dan budaya masyarakat Indonesia. Secara nasional, Indonesia menjamin hak asasi setiap manusia tanpa membedakan latar belakangnya. Namun, jaminan HAM tersebut <strong>tidak secara otomatis berarti bahwa negara mengakui seluruh bentuk hubungan atau perkawinan LGBT</strong>.
+                </p>
+
+                <!-- Tabel 5 Dasar Hukum -->
+                <div class="pt-2 space-y-2.5">
+                  <h3 class="font-comic text-xl text-marvel-ink tracking-wide">1. Dasar Hukum yang Mengatur dan Relevan di Indonesia</h3>
+                  <div class="overflow-x-auto border-3 border-marvel-ink shadow-[4px_4px_0px_#111111]">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                      <thead>
+                        <tr class="bg-marvel-blue text-white border-b-3 border-marvel-ink font-comic text-base tracking-wider">
+                          <th class="py-2.5 px-4 w-14 text-center border-r-3 border-marvel-ink">No.</th>
+                          <th class="py-2.5 px-4 w-1/2 border-r-3 border-marvel-ink">Dasar Hukum</th>
+                          <th class="py-2.5 px-4">Fokus Pembahasan</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y-3 divide-marvel-ink">
+                        ${DASAR_HUKUM_LGBT_INDO.map((r, i) => `
+                          <tr class="${i % 2 === 0 ? 'bg-white' : 'bg-[#F9F7F0]'}">
+                            <td class="py-2.5 px-4 text-center font-comic text-lg border-r-3 border-marvel-ink">${r.no}</td>
+                            <td class="py-2.5 px-4 font-bold text-marvel-ink border-r-3 border-marvel-ink">${r.hukum}</td>
+                            <td class="py-2.5 px-4 text-slate-800">${r.fokus}</td>
+                          </tr>
+                        `).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- Yellow Comic Narration Box: Catatan Penting -->
+                <div class="pt-2">
+                  <div class="narration-box p-4 sm:p-5">
+                    <div class="flex items-center gap-2 mb-1">
+                      <span class="px-2.5 py-0.5 bg-marvel-red text-white border-2 border-marvel-ink font-mono text-xs font-bold -rotate-1">
+                        ⚠️ CATATAN PENTING!
+                      </span>
+                    </div>
+                    <p class="font-caption font-bold text-sm sm:text-base text-marvel-ink leading-relaxed">
+                      Peraturan-peraturan tersebut bukan undang-undang khusus yang mengatur LGBT. Ketentuan HAM di atas menjadi dasar untuk menganalisis perlindungan hak individu LGBT, sedangkan ketentuan perkawinan mengatur persoalan yang berbeda.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. Rincian Ketentuan Konstitusi dan Undang-Undang HAM -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="comic-panel bg-[#F3EFE2] p-6 space-y-3">
+                  <span class="inline-block px-3 py-0.5 bg-marvel-blue text-white border-2 border-marvel-ink font-mono text-xs font-bold">KONSTITUSI RI</span>
+                  <h3 class="font-comic text-xl text-marvel-ink tracking-wide">2. Rincian UUD Negara Republik Indonesia Tahun 1945</h3>
+                  <div class="space-y-2.5 text-xs sm:text-sm">
+                    <div class="comic-panel-sm bg-white p-3.5">
+                      <strong class="font-comic text-marvel-blue text-base tracking-wide block mb-0.5">Pasal 28G ayat (1):</strong>
+                      Menjamin perlindungan diri pribadi, keluarga, kehormatan, martabat, dan rasa aman.
+                    </div>
+                    <div class="comic-panel-sm bg-white p-3.5">
+                      <strong class="font-comic text-marvel-blue text-base tracking-wide block mb-0.5">Pasal 28I ayat (2):</strong>
+                      Menjamin hak setiap orang untuk bebas dari perlakuan diskriminatif atas dasar apa pun.
+                    </div>
+                    <div class="comic-panel-sm bg-white p-3.5">
+                      <strong class="font-comic text-marvel-red text-base tracking-wide block mb-0.5">Pasal 28J ayat (1) dan (2):</strong>
+                      Mengatur kewajiban menghormati hak orang lain serta pembatasan pelaksanaan hak dan kebebasan berdasarkan undang-undang.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="comic-panel bg-[#F3EFE2] p-6 space-y-3">
+                  <span class="inline-block px-3 py-0.5 bg-marvel-red text-white border-2 border-marvel-ink font-mono text-xs font-bold">UNDANG-UNDANG HAM</span>
+                  <h3 class="font-comic text-xl text-marvel-ink tracking-wide">UU Nomor 39 Tahun 1999 tentang Hak Asasi Manusia</h3>
+                  <div class="space-y-2 text-xs sm:text-sm">
+                    <div class="comic-panel-sm bg-white p-3">
+                      <strong class="font-comic text-marvel-red text-base tracking-wide">Pasal 3 ayat (2):</strong> Setiap orang berhak atas pengakuan, jaminan, perlindungan, dan perlakuan hukum yang adil.
+                    </div>
+                    <div class="comic-panel-sm bg-white p-3">
+                      <strong class="font-comic text-marvel-red text-base tracking-wide">Pasal 3 ayat (3):</strong> Setiap orang berhak atas perlindungan HAM dan kebebasan dasar manusia tanpa diskriminasi.
+                    </div>
+                    <div class="comic-panel-sm bg-white p-3">
+                      <strong class="font-comic text-marvel-red text-base tracking-wide">Pasal 4:</strong> Mengatur hak-hak yang tidak dapat dikurangi dalam keadaan apa pun.
+                    </div>
+                    <div class="comic-panel-sm bg-white p-3">
+                      <strong class="font-comic text-marvel-red text-base tracking-wide">Pasal 5 ayat (3):</strong> Setiap orang yang termasuk kelompok masyarakat rentan berhak memperoleh perlakuan dan perlindungan lebih berkenaan dengan kekhususannya.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. Pokok Pandangan HAM terhadap LGBT di Indonesia -->
+              <div class="comic-panel bg-white p-6 space-y-4">
+                <h3 class="font-comic text-2xl text-marvel-ink tracking-wide border-b-3 border-marvel-ink pb-2">
+                  3. Pokok Pandangan HAM terhadap LGBT di Indonesia (4 Poin Utama)
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="comic-panel-sm bg-[#F9F7F0] p-4">
+                    <span class="inline-block px-2.5 py-0.5 bg-marvel-blue text-white border-2 border-marvel-ink font-mono text-xs font-bold mb-1.5">1. HAK UNTUK HIDUP &amp; PERLINDUNGAN</span>
+                    <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">Individu LGBT tetap berhak mendapatkan perlindungan dari kekerasan, ancaman, penyiksaan, dan tindakan sewenang-wenang.</p>
+                  </div>
+                  <div class="comic-panel-sm bg-[#F9F7F0] p-4">
+                    <span class="inline-block px-2.5 py-0.5 bg-marvel-yellow text-marvel-ink border-2 border-marvel-ink font-mono text-xs font-bold mb-1.5">2. HAK PERLAKUAN YANG SAMA</span>
+                    <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">Setiap orang berhak memperoleh pelayanan hukum, pendidikan, kesehatan, dan perlindungan tanpa perlakuan diskriminatif.</p>
+                  </div>
+                  <div class="comic-panel-sm bg-[#F9F7F0] p-4">
+                    <span class="inline-block px-2.5 py-0.5 bg-marvel-ink text-white border-2 border-marvel-ink font-mono text-xs font-bold mb-1.5">3. HAK ATAS KEBEBASAN PRIBADI</span>
+                    <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">Setiap individu memiliki hak atas privasi, kehormatan, dan martabat sebagai manusia.</p>
+                  </div>
+                  <div class="comic-panel-sm bg-[#F9F7F0] p-4">
+                    <span class="inline-block px-2.5 py-0.5 bg-marvel-red text-white border-2 border-marvel-ink font-mono text-xs font-bold mb-1.5">4. BATASAN HAM (PASAL 28J)</span>
+                    <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">Pelaksanaan hak dan kebebasan seseorang tetap harus menghormati hak orang lain serta tunduk pada pembatasan yang ditetapkan undang-undang sebagaimana diatur dalam Pasal 28J UUD 1945.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ` : `
+            <!-- BAGIAN B: SKALA INTERNASIONAL & DINAMIKA GLOBAL -->
+            <div class="space-y-6">
+              <div class="comic-panel bg-white p-6 space-y-4">
+                <h2 class="font-comic text-2xl text-marvel-ink tracking-wide border-b-3 border-marvel-ink pb-2">
+                  B. Pandangan HAM terhadap LGBT dalam Skala Internasional
+                </h2>
+                <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
+                  Dalam hukum HAM internasional, perlindungan terhadap kelompok LGBT <strong>tidak menciptakan hak baru</strong>, melainkan menerapkan prinsip universalitas dan non-diskriminasi yang sudah melekat pada setiap manusia.
+                </p>
+
+                <h3 class="font-comic text-xl text-marvel-ink tracking-wide pt-1">1. Landasan Hukum Utama Internasional</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div class="comic-panel-sm bg-[#F9F7F0] p-4">
+                    <span class="inline-block px-2.5 py-0.5 bg-marvel-blue text-white border-2 border-marvel-ink font-mono text-xs font-bold mb-2">DUHAM 1948 &amp; ICCPR</span>
+                    <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+                      Menjamin kesetaraan martabat di hadapan hukum serta hak atas privasi (termasuk melalui putusan Komite HAM PBB <em>Toonen v. Australia</em> yang menentang kriminalisasi sesama jenis).
+                    </p>
+                  </div>
+                  <div class="comic-panel-sm bg-[#F9F7F0] p-4">
+                    <span class="inline-block px-2.5 py-0.5 bg-marvel-yellow text-marvel-ink border-2 border-marvel-ink font-mono text-xs font-bold mb-2">PRINSIP YOGYAKARTA</span>
+                    <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+                      Pedoman global bagi negara untuk menerapkan standar HAM terkait orientasi seksual dan identitas gender (<em>soft law</em>).
+                    </p>
+                  </div>
+                  <div class="comic-panel-sm bg-[#F9F7F0] p-4">
+                    <span class="inline-block px-2.5 py-0.5 bg-marvel-red text-white border-2 border-marvel-ink font-mono text-xs font-bold mb-2">SIKAP PBB (OHCHR)</span>
+                    <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+                      Mewajibkan negara melindungi individu dari kekerasan serta diskriminasi layanan dasar, yang diawasi oleh Pakar Independen khusus.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. Dinamika Global (Marvel Comic "VERSUS / CLASH PANEL") -->
+              <div class="comic-panel bg-[#F3EFE2] p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b-3 border-marvel-ink pb-2.5">
+                  <div>
+                    <span class="px-2.5 py-0.5 bg-marvel-ink text-marvel-yellow font-mono text-xs font-bold">2. DINAMIKA GLOBAL</span>
+                    <h3 class="font-comic text-2xl text-marvel-ink tracking-wide mt-1">Pertarungan Kutub: Universalisme VS Relativisme Budaya</h3>
+                  </div>
+                  <span class="px-3 py-1 bg-marvel-red text-white border-2 border-marvel-ink font-comic text-base tracking-wider -rotate-2">
+                    💥 CLASH PANEL!
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-11 gap-4 items-stretch">
+                  <div class="md:col-span-5 comic-panel-sm bg-white p-5 space-y-2">
+                    <span class="inline-block px-3 py-0.5 bg-marvel-blue text-white border-2 border-marvel-ink font-mono text-xs font-bold">
+                      🌐 KUTUB UNIVERSALISME
+                    </span>
+                    <h4 class="font-comic text-xl text-marvel-ink tracking-wide">Universalisme</h4>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                      Mendorong kesetaraan penuh di negara-negara Barat berdasarkan standar hak asasi manusia yang berlaku seragam secara universal.
+                    </p>
+                  </div>
+
+                  <div class="md:col-span-1 flex items-center justify-center">
+                    <span class="w-12 h-12 bg-marvel-yellow border-3 border-marvel-ink font-comic text-2xl text-marvel-red flex items-center justify-center shadow-[3px_3px_0px_#111111] rotate-6">
+                      VS
+                    </span>
+                  </div>
+
+                  <div class="md:col-span-5 comic-panel-sm bg-white p-5 space-y-2">
+                    <span class="inline-block px-3 py-0.5 bg-marvel-red text-white border-2 border-marvel-ink font-mono text-xs font-bold">
+                      🕌 KUTUB RELATIVISME BUDAYA
+                    </span>
+                    <h4 class="font-comic text-xl text-marvel-ink tracking-wide">Relativisme Budaya</h4>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                      Membatasinya atas dasar nilai agama serta moralitas lokal yang berlaku di banyak negara Asia dan Timur Tengah.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="narration-box p-4 text-xs sm:text-sm font-semibold leading-relaxed">
+                  <strong>★ KONSENSUS TERKUAT GLOBAL:</strong> Secara global, konsensus terkuat terbatas pada <strong>perlindungan dari kekerasan dan penyiksaan</strong>, sementara isu seperti perkawinan sesama jenis diserahkan sepenuhnya pada <strong>hukum nasional masing-masing negara</strong>.
+                </div>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // --- CASE FILE: STUDI KASUS & ANALISIS HUKUM (S.H.I.E.L.D. / MARVEL LEGAL DOSSIER) ---
+    function setCaseStep(step) {
+      appState.caseStep = step;
+      saveState();
+      renderMainContent();
+    }
+
+    function saveCaseReflection() {
+      const q1El = document.getElementById('refQ1');
+      const q2El = document.getElementById('refQ2');
+      if (!q1El || !q2El) return;
+
+      const q1 = q1El.value.trim();
+      const q2 = q2El.value.trim();
+      if (!q1 || !q2) {
+        showToast('Lengkapi kedua jawaban analisis hukum terlebih dahulu!', 'bg-marvel-yellow text-marvel-ink');
+        return;
+      }
+
+      appState.caseReflection = { q1, q2, submitted: true };
+      saveState();
+      renderMainContent();
+      showToast('EXCELSIOR! Lembar analisis hukum berhasil disimpan!', 'bg-marvel-yellow text-marvel-ink');
+    }
+
+    function copyReflectionToClipboard() {
+      const text = `LEMBAR KERJA ANALISIS HUKUM — CASE FILE #WMJ-2026-11-07\n\n` +
+        `1. Batasan kebebasan berpendapat di muka umum vs norma agama dan kesusilaan:\n${appState.caseReflection.q1 || '(Belum diisi)'}\n\n` +
+        `2. Implikasi hukum tindakan kekerasan fisik (eigenrichting) & wacana pembentukan Perda:\n${appState.caseReflection.q2 || '(Belum diisi)'}`;
+
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('Analisis hukum disalin ke clipboard!', 'bg-marvel-blue text-white');
+      } catch (e) {
+        showToast('Gagal menyalin teks.', 'bg-marvel-red text-white');
+      }
+      document.body.removeChild(temp);
+    }
+
+    function renderKasus() {
+      const step = appState.caseStep;
+      const steps = [
+        { num: 1, label: 'PANEL 01: DUDUK PERKARA' },
+        { num: 2, label: 'PANEL 02: RUMUSAN MASALAH' },
+        { num: 3, label: 'PANEL 03: ANALISIS HUKUM' },
+        { num: 4, label: 'PANEL 04: KESIMPULAN' }
+      ];
+
+      return `
+        <div class="animate-page-turn space-y-6">
+          <!-- Marvel Legal Case Dossier Header -->
+          <div class="comic-panel bg-marvel-ink p-6 text-white relative overflow-hidden">
+            <div class="absolute inset-0 halftone-overlay pointer-events-none"></div>
+            <div class="relative z-10">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="narration-box px-3 py-0.5 font-mono text-xs font-bold -rotate-1">
+                  📁 CASE FILE #WMJ-2026-11-07 • STUDI KASUS AKTUAL
+                </span>
+                <span class="px-3 py-0.5 bg-marvel-red text-white border-2 border-white font-mono text-xs font-bold rotate-1">
+                  CLASSIFIED LEGAL DOSSIER
+                </span>
+              </div>
+              <h1 class="font-comic text-3xl sm:text-4xl text-marvel-yellow marvel-title-stroke">
+                Insiden Atribut LGBTQ+ dalam Women's March Jakarta 2026
+              </h1>
+              <p class="mt-2 inline-block px-3 py-1 bg-white text-marvel-ink border-2 border-marvel-ink font-mono text-xs font-bold">
+                📍 Kawasan Monas, Jakarta | 📅 7 November 2026
+              </p>
+            </div>
+          </div>
+
+          <!-- 4 Comic Sequence Panel Switcher -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            ${steps.map(s => `
+              <button onclick="setCaseStep(${s.num})"
+                class="px-3 py-3 comic-btn font-comic text-sm sm:text-base tracking-wide text-center cursor-pointer ${
+                  step === s.num
+                    ? 'bg-marvel-red text-white -rotate-1'
+                    : 'bg-white text-marvel-ink hover:bg-amber-50'
+                }">
+                ${s.label}
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Active Comic Panel Content -->
+          <div class="comic-panel bg-white p-6 space-y-5">
+            ${step === 1 ? `
+              <div class="space-y-4">
+                <div class="flex items-center justify-between border-b-3 border-marvel-ink pb-3">
+                  <h2 class="font-comic text-2xl text-marvel-ink tracking-wide">1. Duduk Perkara</h2>
+                  <span class="px-2.5 py-0.5 bg-marvel-blue text-white border-2 border-marvel-ink font-mono text-xs font-bold">PANEL 01 / 04</span>
+                </div>
+
+                <div class="comic-panel-sm bg-[#F9F7F0] p-5 text-sm sm:text-base text-slate-800 leading-relaxed space-y-3">
+                  <p>
+                    Pada aksi <strong>Women's March Jakarta (WMJ) 2026</strong> di kawasan Monas (<strong>7 November 2026</strong>), sekelompok peserta <em>queer</em> membentangkan bendera pelangi serta terekam melakukan aksi ciuman sesama jenis dan menyampaikan orasi kontroversial.
+                  </p>
+                  <p>
+                    Usai aksi bubar, <strong>tiga orang tak dikenal merampas bendera tersebut dan melukai tiga peserta aksi</strong>. Insiden ini memicu kecaman dari Kemenag dan MUI, wacana pembuatan Perda larangan propaganda LGBTQ+ oleh DPRD DKI Jakarta, serta desakan pengusutan kekerasan dari kelompok masyarakat sipil (ELSAM).
+                  </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-xs sm:text-sm">
+                  <div class="comic-panel-sm bg-white p-3.5">
+                    <span class="inline-block px-2 py-0.5 bg-marvel-blue text-white font-mono text-[10px] font-bold mb-1">KRONOLOGI 01</span>
+                    <strong class="font-comic text-base text-marvel-ink block mb-1">Aksi di Kawasan Monas</strong>
+                    Pembentangan bendera pelangi, aksi ciuman sesama jenis, dan orasi kontroversial pada 7 November 2026.
+                  </div>
+                  <div class="comic-panel-sm bg-white p-3.5">
+                    <span class="inline-block px-2 py-0.5 bg-marvel-red text-white font-mono text-[10px] font-bold mb-1">KRONOLOGI 02</span>
+                    <strong class="font-comic text-base text-marvel-ink block mb-1">Perampasan &amp; Kekerasan</strong>
+                    Tiga orang tak dikenal merampas bendera pelangi dan melukai tiga peserta aksi setelah acara bubar.
+                  </div>
+                  <div class="comic-panel-sm bg-white p-3.5">
+                    <span class="inline-block px-2 py-0.5 bg-marvel-yellow text-marvel-ink border border-marvel-ink font-mono text-[10px] font-bold mb-1">KRONOLOGI 03</span>
+                    <strong class="font-comic text-base text-marvel-ink block mb-1">Respons Publik &amp; Lembaga</strong>
+                    Kecaman Kemenag &amp; MUI, wacana Perda larangan propaganda LGBTQ+ DPRD DKI, &amp; desakan pengusutan oleh ELSAM.
+                  </div>
+                </div>
+
+                <div class="flex justify-end pt-2">
+                  <button onclick="setCaseStep(2)" class="px-5 py-2.5 comic-btn bg-marvel-blue text-white font-comic text-base tracking-wide cursor-pointer">
+                    LANJUT KE PANEL 02: RUMUSAN MASALAH ▶
+                  </button>
+                </div>
+              </div>
+            ` : step === 2 ? `
+              <div class="space-y-4">
+                <div class="flex items-center justify-between border-b-3 border-marvel-ink pb-3">
+                  <h2 class="font-comic text-2xl text-marvel-ink tracking-wide">2. Rumusan Masalah</h2>
+                  <span class="px-2.5 py-0.5 bg-marvel-red text-white border-2 border-marvel-ink font-mono text-xs font-bold">PANEL 02 / 04</span>
+                </div>
+
+                <div class="space-y-3.5">
+                  <div class="comic-panel-sm bg-[#F9F7F0] p-4">
+                    <span class="inline-block px-2 py-0.5 bg-marvel-blue text-white font-mono text-xs font-bold mb-1">RUMUSAN MASALAH #1</span>
+                    <p class="font-bold text-sm sm:text-base text-marvel-ink">
+                      Bagaimana batasan kebebasan berpendapat di muka umum jika berbenturan dengan norma agama dan kesusilaan?
+                    </p>
+                  </div>
+                  <div class="comic-panel-sm bg-[#F9F7F0] p-4">
+                    <span class="inline-block px-2 py-0.5 bg-marvel-red text-white font-mono text-xs font-bold mb-1">RUMUSAN MASALAH #2</span>
+                    <p class="font-bold text-sm sm:text-base text-marvel-ink">
+                      Bagaimana implikasi hukum atas tindakan kekerasan fisik (<em>eigenrichting</em>) terhadap peserta aksi dan wacana pembentukan Perda larangan LGBTQ+?
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex justify-between pt-2">
+                  <button onclick="setCaseStep(1)" class="px-4 py-2 comic-btn bg-white text-marvel-ink font-comic text-base tracking-wide cursor-pointer">
+                    ◀ DUDUK PERKARA
+                  </button>
+                  <button onclick="setCaseStep(3)" class="px-5 py-2.5 comic-btn bg-marvel-blue text-white font-comic text-base tracking-wide cursor-pointer">
+                    LANJUT KE PANEL 03: ANALISIS HUKUM ▶
+                  </button>
+                </div>
+              </div>
+            ` : step === 3 ? `
+              <div class="space-y-4">
+                <div class="flex items-center justify-between border-b-3 border-marvel-ink pb-3">
+                  <h2 class="font-comic text-2xl text-marvel-ink tracking-wide">3. Analisis Hukum</h2>
+                  <span class="px-2.5 py-0.5 bg-marvel-yellow text-marvel-ink border-2 border-marvel-ink font-mono text-xs font-bold">PANEL 03 / 04</span>
+                </div>
+
+                <div class="space-y-3.5">
+                  <div class="comic-panel-sm bg-[#F9F7F0] p-4">
+                    <h3 class="font-comic text-lg text-marvel-blue tracking-wide mb-1">⚖️ Kebebasan Berpendapat vs. Batasan Konstitusi</h3>
+                    <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+                      <strong>Pasal 28E ayat (3) UUD 1945</strong> dan <strong>UU No. 9 Tahun 1998</strong> menjamin hak menyampaikan pendapat, tetapi dibatasi oleh <strong>Pasal 28J ayat (2) UUD 1945</strong> demi menghormati pertimbangan moral, nilai agama, dan ketertiban umum.
+                    </p>
+                  </div>
+
+                  <div class="comic-panel-sm bg-[#F9F7F0] p-4">
+                    <h3 class="font-comic text-lg text-marvel-red tracking-wide mb-1">🚨 Aspek Pidana (Larangan Eigenrichting / Main Hakim Sendiri)</h3>
+                    <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+                      Perampasan atribut dan penganiayaan fisik oleh pihak luar merupakan <strong>tindak pidana pengeroyokan/penganiayaan (main hakim sendiri)</strong> yang wajib diproses hukum, terlepas dari kontroversi ekspresi kesusilaan peserta aksi di ruang publik.
+                    </p>
+                  </div>
+
+                  <div class="comic-panel-sm bg-[#F9F7F0] p-4">
+                    <h3 class="font-comic text-lg text-marvel-ink tracking-wide mb-1">🏛️ Kewenangan Regulasi Daerah (Perda)</h3>
+                    <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+                      Pembentukan Perda oleh DPRD DKI Jakarta harus tunduk pada <strong>UU No. 12 Tahun 2011</strong> dan <strong>UU No. 23 Tahun 2014</strong>, sehingga tidak boleh mengambil alih kewenangan hukum pidana materiil pemerintah pusat.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex justify-between pt-2">
+                  <button onclick="setCaseStep(2)" class="px-4 py-2 comic-btn bg-white text-marvel-ink font-comic text-base tracking-wide cursor-pointer">
+                    ◀ RUMUSAN MASALAH
+                  </button>
+                  <button onclick="setCaseStep(4)" class="px-5 py-2.5 comic-btn bg-marvel-blue text-white font-comic text-base tracking-wide cursor-pointer">
+                    PANEL 04: KESIMPULAN &amp; REFLEKSI ▶
+                  </button>
+                </div>
+              </div>
+            ` : `
+              <div class="space-y-5">
+                <div class="flex items-center justify-between border-b-3 border-marvel-ink pb-3">
+                  <h2 class="font-comic text-2xl text-marvel-ink tracking-wide">4. Kesimpulan &amp; Lembar Kerja Analisis Siswa</h2>
+                  <span class="px-2.5 py-0.5 bg-marvel-red text-white border-2 border-marvel-ink font-mono text-xs font-bold">PANEL 04 / 04</span>
+                </div>
+
+                <div class="narration-box p-5">
+                  <span class="inline-block px-2.5 py-0.5 bg-marvel-ink text-marvel-yellow font-mono text-xs font-bold mb-1.5">
+                    ★ KESIMPULAN HUKUM
+                  </span>
+                  <p class="font-caption text-sm sm:text-base font-bold text-marvel-ink leading-relaxed">
+                    Negara harus menegakkan hukum secara adil dengan menindak pelaku kekerasan fisik untuk mencegah aksi main hakim sendiri, sekaligus memastikan setiap penyampaian aspirasi di ruang publik tetap mematuhi batasan kesusilaan dan ketertiban umum sesuai konstitusi.
+                  </p>
+                </div>
+
+                <!-- Lembar Kerja Analisis Siswa -->
+                <div class="border-t-3 border-dashed border-marvel-ink pt-5 space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <span class="px-2.5 py-0.5 bg-marvel-blue text-white border-2 border-marvel-ink font-mono text-xs font-bold">LEMBAR KERJA SISWA</span>
+                      <h3 class="font-comic text-xl text-marvel-ink tracking-wide mt-1">Analisis Hukum Pribadi — Case File #WMJ-2026</h3>
+                    </div>
+                    <button onclick="copyReflectionToClipboard()" class="px-3.5 py-2 comic-btn bg-white text-marvel-ink font-comic text-sm tracking-wide cursor-pointer">
+                      📋 SALIN JAWABAN
+                    </button>
+                  </div>
+
+                  <div class="space-y-3.5">
+                    <div>
+                      <label for="refQ1" class="block text-xs sm:text-sm font-bold text-marvel-ink mb-1.5">
+                        1. Bagaimana batasan kebebasan berpendapat di muka umum (Pasal 28E ayat 3 UUD 1945) jika berbenturan dengan norma agama dan kesusilaan (Pasal 28J ayat 2 UUD 1945)?
+                      </label>
+                      <textarea id="refQ1" rows="3" placeholder="Tuliskan analisis hukummu di sini..."
+                        class="w-full bg-marvel-paper border-3 border-marvel-ink p-3 text-xs sm:text-sm font-medium focus:outline-none focus:bg-white">${appState.caseReflection.q1}</textarea>
+                    </div>
+
+                    <div>
+                      <label for="refQ2" class="block text-xs sm:text-sm font-bold text-marvel-ink mb-1.5">
+                        2. Bagaimana implikasi hukum atas tindakan kekerasan fisik (<em>eigenrichting</em>) terhadap peserta aksi dan batas kewenangan pembentukan Perda oleh DPRD?
+                      </label>
+                      <textarea id="refQ2" rows="3" placeholder="Tuliskan analisis pidana dan kewenangan Perda di sini..."
+                        class="w-full bg-marvel-paper border-3 border-marvel-ink p-3 text-xs sm:text-sm font-medium focus:outline-none focus:bg-white">${appState.caseReflection.q2}</textarea>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                      <button onclick="setCaseStep(3)" class="px-4 py-2 comic-btn bg-white text-marvel-ink font-comic text-base tracking-wide cursor-pointer">
+                        ◀ ANALISIS HUKUM
+                      </button>
+                      <button onclick="saveCaseReflection()" class="px-5 py-2.5 comic-btn bg-marvel-red text-white font-comic text-base tracking-wide cursor-pointer">
+                        💾 SIMPAN ANALISIS KE PERANGKAT
+                      </button>
+                    </div>
+
+                    ${appState.caseReflection.submitted ? `
+                      <div class="p-3.5 bg-[#E0F2FE] border-3 border-marvel-ink text-xs sm:text-sm font-bold text-marvel-ink">
+                        ✅ Berkas analisis hukummu telah tersimpan otomatis di peramban ini!
+                      </div>
+                    ` : ''}
+                  </div>
+                </div>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- BONUS ISSUE: KUIS EVALUASI (10 SOAL) & GLOSARIUM ---
+    function setEvalTab(tab) {
+      appState.evalTab = tab;
+      saveState();
+      renderMainContent();
+    }
+
+    function selectQuizOption(qIdx, optIdx) {
+      if (appState.quizState.submitted) return;
+      appState.quizState.answers[qIdx] = optIdx;
+      saveState();
+      renderMainContent();
+    }
+
+    function submitQuiz() {
+      const answeredCount = Object.keys(appState.quizState.answers).length;
+      if (answeredCount < QUIZ_QUESTIONS.length) {
+        showToast(`Masih ada ${QUIZ_QUESTIONS.length - answeredCount} soal yang belum kamu jawab!`, 'bg-marvel-yellow text-marvel-ink');
+        return;
+      }
+
+      let correct = 0;
+      QUIZ_QUESTIONS.forEach((item, idx) => {
+        if (appState.quizState.answers[idx] === item.answer) correct++;
+      });
+
+      const score = Math.round((correct / QUIZ_QUESTIONS.length) * 100);
+      appState.quizState.submitted = true;
+      appState.quizState.score = score;
+      markCompletedSilently('evaluasi');
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`EXCELSIOR! Kuis selesai dengan skor ${score}/100!`, 'bg-marvel-yellow text-marvel-ink');
+    }
+
+    function retryQuiz() {
+      appState.quizState = { answers: {}, submitted: false, score: 0 };
+      saveState();
+      renderMainContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateGlossarySearch(val) {
+      appState.glossarySearch = val;
+      renderMainContent();
+      const input = document.getElementById('glossarySearchInput');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    function updateGlossaryCategory(cat) {
+      appState.glossaryCategory = cat;
+      renderMainContent();
+    }
+
+    function renderEvaluasi() {
+      const tab = appState.evalTab;
+      const { answers, submitted, score } = appState.quizState;
+      const answeredCount = Object.keys(answers).length;
+      const passed = score >= 70;
+
+      const q = appState.glossarySearch.toLowerCase().trim();
+      const filteredGlossary = GLOSSARY_ITEMS.filter(item => {
+        const matchCat = appState.glossaryCategory === 'Semua' || item.category === appState.glossaryCategory;
+        const matchText = !q || item.term.toLowerCase().includes(q) || item.def.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      return `
+        <div class="animate-page-turn space-y-6">
+          <!-- Bonus Issue Banner -->
+          <div class="comic-panel bg-marvel-blue p-6 text-white relative overflow-hidden">
+            <div class="absolute inset-0 halftone-overlay pointer-events-none"></div>
+            <div class="relative z-10">
+              <span class="narration-box inline-block px-3 py-0.5 font-mono text-xs font-bold mb-2">
+                BONUS ISSUE • EVALUASI &amp; GLOSARIUM HUKUM
+              </span>
+              <h1 class="font-comic text-3xl sm:text-4xl text-white marvel-title-stroke">
+                Kuis Evaluasi Komprehensif (10 Soal) &amp; Glosarium
+              </h1>
+              <p class="text-xs sm:text-sm font-semibold mt-1 text-slate-100">
+                Uji penguasaan materimu dari Chapter I hingga Case File WMJ 2026 dan raih Marvel-Style Certificate of Completion!
+              </p>
+
+              <div class="mt-4 flex flex-wrap gap-3">
+                <button onclick="setEvalTab('kuis')" class="px-4 py-2.5 comic-btn font-comic text-base tracking-wide cursor-pointer ${
+                  tab === 'kuis'
+                    ? 'bg-marvel-yellow text-marvel-ink -rotate-1'
+                    : 'bg-white text-marvel-ink hover:bg-amber-50'
+                }">
+                  💥 KUIS EVALUASI (10 SOAL)
+                </button>
+                <button onclick="setEvalTab('glosarium')" class="px-4 py-2.5 comic-btn font-comic text-base tracking-wide cursor-pointer ${
+                  tab === 'glosarium'
+                    ? 'bg-marvel-red text-white -rotate-1'
+                    : 'bg-white text-marvel-ink hover:bg-red-50'
+                }">
+                  📖 GLOSARIUM ISTILAH HUKUM &amp; HAM
+                </button>
+              </div>
+            </div>
+          </div>
+
+          ${tab === 'kuis' ? `
+            <!-- KUIS 10 SOAL -->
+            <div class="space-y-5">
+              <div class="comic-panel-sm bg-white px-4 py-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs font-bold">
+                <span>CAKUPAN: CHAPTER I + CHAPTER II + CHAPTER III + CASE FILE</span>
+                <span class="px-2.5 py-0.5 bg-marvel-yellow border-2 border-marvel-ink">
+                  TERJAWAB: ${answeredCount} / ${QUIZ_QUESTIONS.length}
+                </span>
+              </div>
+
+              ${submitted ? `
+                <!-- Printable Marvel-Style Educational Certificate of Completion -->
+                <div id="printableCertificate" class="comic-panel-lg bg-gradient-to-br from-marvel-yellow via-[#F9F7F0] to-white p-6 sm:p-8 space-y-4">
+                  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-4 border-marvel-ink pb-4">
+                    <div class="space-y-1.5">
+                      <span class="inline-block px-3 py-1 ${passed ? 'bg-marvel-red text-white' : 'bg-marvel-ink text-marvel-yellow'} border-2 border-marvel-ink font-mono text-xs font-bold -rotate-1">
+                        ${passed ? '🏆 EXCELSIOR! SERTIFIKAT KELULUSAN TERBUKA!' : '⚡ TRY AGAIN, HERO! (KKM SKOR: 70)'}
+                      </span>
+                      <h2 class="font-comic text-3xl sm:text-4xl text-marvel-ink tracking-wide">
+                        MARVEL-STYLE CERTIFICATE OF COMPLETION
+                      </h2>
+                      <p class="text-xs sm:text-sm font-bold text-slate-800">
+                        E-Modul Pendidikan Kewarganegaraan &amp; Hukum — Hak Asasi Manusia (HAM): Konsep Dasar, Regulasi, dan Perspektif terhadap LGBT (Issue #01 • Dec 2026)
+                      </p>
+                    </div>
+
+                    <div class="comic-panel bg-white px-6 py-4 text-center shrink-0 rotate-2">
+                      <span class="font-mono text-[11px] font-bold uppercase block">SKOR AKHIR</span>
+                      <span class="font-comic text-5xl ${passed ? 'text-marvel-blue' : 'text-marvel-red'}">${score}</span>
+                      <span class="font-mono text-xs font-bold block">DARI 100 POIN</span>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <p class="text-xs sm:text-sm font-bold text-marvel-ink">
+                      Jawaban Benar: ${Math.round((score / 100) * QUIZ_QUESTIONS.length)} dari ${QUIZ_QUESTIONS.length} Soal (Standar Kelulusan: 70)
+                    </p>
+                    <div class="flex flex-wrap gap-2.5">
+                      <button onclick="window.print()" class="px-4 py-2 comic-btn bg-marvel-blue text-white font-comic text-sm sm:text-base tracking-wide cursor-pointer">
+                        🖨️ CETAK / SIMPAN SERTIFIKAT
+                      </button>
+                      <button onclick="retryQuiz()" class="px-4 py-2 comic-btn bg-white text-marvel-ink font-comic text-sm sm:text-base tracking-wide cursor-pointer">
+                        🔄 ULANGI KUIS
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ` : ''}
+
+              <!-- Daftar 10 Pertanyaan -->
+              <div class="space-y-4">
+                ${QUIZ_QUESTIONS.map((item, qIdx) => {
+                  const selected = answers[qIdx];
+                  const isCorrect = submitted && selected === item.answer;
+
+                  return `
+                    <div class="comic-panel bg-white p-5 sm:p-6 space-y-4">
+                      <div class="flex items-start gap-3">
+                        <span class="w-9 h-9 bg-marvel-red text-white border-3 border-marvel-ink font-comic text-xl flex items-center justify-center shrink-0">
+                          ${qIdx + 1}
+                        </span>
+                        <p class="text-sm sm:text-base font-bold text-marvel-ink leading-relaxed">${item.q}</p>
+                      </div>
+
+                      <div class="space-y-2.5 pl-0 sm:pl-12">
+                        ${item.options.map((opt, optIdx) => {
+                          let btnStyle = 'bg-[#F9F7F0] hover:bg-marvel-yellow/30 text-marvel-ink';
+                          if (!submitted && selected === optIdx) {
+                            btnStyle = 'bg-marvel-blue text-white -translate-y-0.5';
+                          } else if (submitted) {
+                            if (optIdx === item.answer) {
+                              btnStyle = 'bg-marvel-yellow text-marvel-ink';
+                            } else if (selected === optIdx && optIdx !== item.answer) {
+                              btnStyle = 'bg-marvel-red text-white';
+                            } else {
+                              btnStyle = 'bg-slate-100 text-slate-500 opacity-75';
+                            }
+                          }
+
+                          const letter = String.fromCharCode(65 + optIdx);
+                          return `
+                            <button onclick="selectQuizOption(${qIdx}, ${optIdx})" ${submitted ? 'disabled' : ''}
+                              class="w-full text-left p-3.5 border-3 border-marvel-ink shadow-[3px_3px_0px_#111111] text-xs sm:text-sm font-semibold flex items-start gap-3 transition ${submitted ? 'cursor-default' : 'cursor-pointer'} ${btnStyle}">
+                              <span class="w-7 h-7 bg-white text-marvel-ink border-2 border-marvel-ink font-comic flex items-center justify-center text-base shrink-0">
+                                ${letter}
+                              </span>
+                              <span class="leading-relaxed pt-0.5">${opt}</span>
+                            </button>
+                          `;
+                        }).join('')}
+                      </div>
+
+                      ${submitted ? `
+                        <div class="sm:ml-12 p-4 border-3 border-marvel-ink text-xs sm:text-sm leading-relaxed ${isCorrect ? 'bg-[#EFF6FF]' : 'bg-[#FEF2F2]'}">
+                          <span class="inline-block px-2.5 py-0.5 ${isCorrect ? 'bg-marvel-blue text-white' : 'bg-marvel-red text-white'} border-2 border-marvel-ink font-comic text-sm tracking-wider mb-1">
+                            ${isCorrect ? '💥 EXCELSIOR! BENAR!' : '⚡ TRY AGAIN, HERO! — PEMBAHASAN HUKUM'}
+                          </span>
+                          <p class="font-medium text-marvel-ink mt-1">${item.explanation}</p>
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              ${!submitted ? `
+                <div class="flex justify-end">
+                  <button onclick="submitQuiz()" class="w-full sm:w-auto px-7 py-3.5 comic-btn bg-marvel-red text-white font-comic text-lg tracking-wider cursor-pointer">
+                    🚀 KIRIM JAWABAN &amp; LIHAT SKOR!
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          ` : `
+            <!-- GLOSARIUM ISTILAH HUKUM & HAM -->
+            <div class="comic-panel bg-white p-6 space-y-5">
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-3 border-marvel-ink pb-3">
+                <div>
+                  <span class="px-2.5 py-0.5 bg-marvel-red text-white border-2 border-marvel-ink font-mono text-xs font-bold">REFERENSI ISTILAH</span>
+                  <h2 class="font-comic text-2xl text-marvel-ink tracking-wide mt-1">Glosarium Hukum &amp; Hak Asasi Manusia</h2>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                  <input id="glossarySearchInput" type="text" value="${appState.glossarySearch}" oninput="updateGlossarySearch(this.value)"
+                    placeholder="Cari istilah (SOGIESC, Eigenrichting...)"
+                    class="w-full sm:w-64 px-4 py-2 bg-marvel-paper border-3 border-marvel-ink font-sans text-xs sm:text-sm font-semibold focus:outline-none focus:bg-marvel-yellow/25" />
+                  <select onchange="updateGlossaryCategory(this.value)"
+                    class="px-3.5 py-2 bg-marvel-yellow border-3 border-marvel-ink font-comic text-base tracking-wide cursor-pointer">
+                    ${['Semua', 'Nasional', 'Internasional', 'SOGIESC', 'Analisis Kasus'].map(cat => `
+                      <option value="${cat}" ${appState.glossaryCategory === cat ? 'selected' : ''}>${cat}</option>
+                    `).join('')}
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${filteredGlossary.length ? filteredGlossary.map(g => {
+                  const catColors = {
+                    'Nasional': 'bg-marvel-blue text-white',
+                    'Internasional': 'bg-marvel-red text-white',
+                    'SOGIESC': 'bg-marvel-yellow text-marvel-ink',
+                    'Analisis Kasus': 'bg-marvel-ink text-marvel-yellow'
+                  };
+                  return `
+                    <div class="comic-panel-sm bg-[#F9F7F0] p-4 hover:bg-white transition">
+                      <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <h3 class="font-comic text-lg tracking-wide text-marvel-ink">${g.term}</h3>
+                        <span class="px-2.5 py-0.5 ${catColors[g.category] || 'bg-marvel-yellow'} border-2 border-marvel-ink font-mono text-[10px] font-bold shrink-0">
+                          ${g.category}
+                        </span>
+                      </div>
+                      <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${g.def}</p>
+                    </div>
+                  `;
+                }).join('') : `
+                  <div class="col-span-full py-8 text-center font-comic text-xl text-slate-600">
+                    ISTILAH "${appState.glossarySearch}" TIDAK DITEMUKAN DI GLOSARIUM.
+                  </div>
+                `}
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. MAIN RENDER DISPATCHER & INIT
+    // =========================================================================
+    function renderMainContent() {
+      const container = document.getElementById('mainContainer');
+      switch (appState.currentModule) {
+        case 'beranda':
+          container.innerHTML = renderBeranda();
+          break;
+        case 'kb1':
+          container.innerHTML = renderKb1();
+          break;
+        case 'kb2':
+          container.innerHTML = renderKb2();
+          break;
+        case 'kb3':
+          container.innerHTML = renderKb3();
+          break;
+        case 'kasus':
+          container.innerHTML = renderKasus();
+          break;
+        case 'evaluasi':
+          container.innerHTML = renderEvaluasi();
+          break;
+        default:
+          container.innerHTML = renderBeranda();
+      }
+    }
+
+    function renderApp() {
+      renderShell();
+      renderMainContent();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderApp();
+    });
+  </script>
+</body>
+</html>
